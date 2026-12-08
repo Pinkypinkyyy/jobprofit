@@ -108,7 +108,6 @@ def main():
         # than mailing a red build every Monday.
         print("GOOGLE_PLACES_API_KEY is not set, so there is nothing to fetch.")
         print("The site keeps using the figures committed in tools/build_pages.py.")
-        print("See docs/GOOGLE_REVIEWS_SETUP.md to turn this on.")
         return 0
     place_id = os.environ.get("GOOGLE_PLACE_ID", "").strip() or resolve_place_id(key)
     url = f"https://places.googleapis.com/v1/places/{urllib.parse.quote(place_id)}"

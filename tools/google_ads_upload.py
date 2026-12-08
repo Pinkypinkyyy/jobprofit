@@ -1,5 +1,4 @@
-"""Service Profit Google Search campaign -> Google Ads bulk-upload CSV (Editor columns).
-Source spec: jobprofit/docs/ADS_AND_SEO_SETUP_20260912.md, red-teamed 2 Oct 2026."""
+"""Service Profit Google Search campaign -> Google Ads bulk-upload CSV (Editor columns)."""
 import csv, sys
 
 C = "Search | Service Profit | QLD trades | 2026-10"
