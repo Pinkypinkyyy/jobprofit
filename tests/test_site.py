@@ -1420,7 +1420,7 @@ def test_service_protection_says_5_staff_and_shows_the_limit():
     assert '<span class="staff-cap">Covers up to 5 staff</span>' in card
     css = (ROOT / "styles.css").read_text(encoding="utf-8").replace(" ", "")
     assert ".staff-cap{display:block;margin-top:4px;font-size:14px;font-weight:700" in css
-    assert "color:var(--accent)" in css.split(".staff-cap{", 1)[1].split("}", 1)[0]
+    assert "color:#2A2A2E" in css.split(".staff-cap{", 1)[1].split("}", 1)[0]
 
 
 def test_pricing_anchors_clear_the_fixed_navigation():
