@@ -7,7 +7,7 @@ Human page: https://www.serviceprofit.com.au/pricing.html
 ## Job Profit
 
 - Fee: $1,650 + GST / month
-- In: Billed hours vs quoted hours. Cash that is yours vs GST, PAYG, super, wages. FBT watched in the file. Books and pay, including payroll, with no extra-employee charge. Financial statements, the business tax return, BAS and GST, the ASIC annual review for one business entity, and up to two owners' individual tax returns.
+- In: Billed hours vs quoted hours. Cash that is yours vs GST, PAYG, super, wages. FBT watched in the file. Books and pay, including payroll. Financial statements, the business tax return, BAS and GST, the ASIC annual review for one business entity, and up to two owners' individual tax returns.
 - Out: A monthly meeting. Unlimited work: ask anything, bigger jobs are quoted first. A published savings figure. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start.
 
 ## Weekly Visibility

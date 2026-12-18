@@ -239,7 +239,7 @@ def service_profit_node():
                 {
                     "@type": "Offer",
                     "name": "Job Profit",
-                    "description": "Billed hours versus quoted hours. Books and pay, including payroll, with no extra-employee charge. How much of the bank is actually yours. Tax and BAS held.",
+                    "description": "Billed hours versus quoted hours. Books and pay, including payroll. How much of the bank is actually yours. Tax and BAS held.",
                     "price": "1650.00",
                     "priceCurrency": "AUD",
                     "url": f"{ORIGIN}/pricing.html#level-job",
@@ -247,7 +247,7 @@ def service_profit_node():
                 {
                     "@type": "Offer",
                     "name": "Weekly Visibility",
-                    "description": "Includes Job Profit. Snapshot while the job is still on site. No extra-employee charge.",
+                    "description": "Includes Job Profit. Snapshot while the job is still on site.",
                     "price": "1950.00",
                     "priceCurrency": "AUD",
                     "url": f"{ORIGIN}/pricing.html#level-weekly",
@@ -255,7 +255,7 @@ def service_profit_node():
                 {
                     "@type": "Offer",
                     "name": "Ready to Scale",
-                    "description": "Includes Weekly Visibility. Written forecast: hire, draw, hold. Application only. No extra-employee charge.",
+                    "description": "Includes Weekly Visibility. Written forecast: hire, draw, hold. Application only.",
                     "price": "3500.00",
                     "priceCurrency": "AUD",
                     "url": f"{ORIGIN}/pricing.html#level-scale",
