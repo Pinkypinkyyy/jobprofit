@@ -105,33 +105,37 @@
 
   var bar = document.getElementById("bookBar");
   if (bar && "IntersectionObserver" in window) {
-    var blockers = [];
-    ["#pricing", "footer.foot"].forEach(function (sel) {
-      var el = document.querySelector(sel);
-      if (el) blockers.push(el);
-    });
-    document.querySelectorAll('a[href="/book.html"], a[href^="/book.html?"], .fcta').forEach(function (el) {
-      if (!bar.contains(el)) blockers.push(el);
-    });
-    blockers.forEach(function (el) { el.setAttribute("data-bar-block", "0"); });
-    var watcher = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        entry.target.setAttribute("data-bar-block", entry.isIntersecting ? "1" : "0");
+    var BAND = 120;
+    function watchNodes() {
+      var nodes = [];
+      document.querySelectorAll("#pricing, footer.foot, a[href='/book.html'], a[href^='/book.html?'], .fcta, .fprice, .tprice, .price, h1, h2, h3, .fnote").forEach(function (el) {
+        if (bar.contains(el)) return;
+        if (el.closest && el.closest("header, #pinkNav")) return;
+        nodes.push(el);
       });
-      syncBookBar();
-    }, { threshold: 0 });
-    blockers.forEach(function (el) { watcher.observe(el); });
-    function barZoneHitsContent() {
-      var zoneTop = window.innerHeight - 110;
-      var nodes = document.querySelectorAll("a.btn, button, .fprice, .tprice, .price, h1, h2, h3, .fnote");
-      for (var i = 0; i < nodes.length; i++) {
-        var el = nodes[i];
-        if (bar.contains(el)) continue;
-        var r = el.getBoundingClientRect();
-        if (r.width < 1 || r.height < 1) continue;
-        if (r.bottom > zoneTop && r.top < window.innerHeight) return true;
-      }
-      return false;
+      return nodes;
+    }
+    var blockers = watchNodes();
+    var watcher = null;
+    function armWatcher() {
+      if (watcher) watcher.disconnect();
+      var clip = Math.max(0, window.innerHeight - BAND);
+      watcher = new IntersectionObserver(function () { syncBookBar(); }, {
+        root: null,
+        rootMargin: "-" + clip + "px 0px 0px 0px",
+        threshold: 0
+      });
+      blockers.forEach(function (el) { watcher.observe(el); });
+    }
+    function inBarBand(el) {
+      if (!el || bar.contains(el)) return false;
+      if (el.closest && el.closest("header, #pinkNav")) return false;
+      var r = el.getBoundingClientRect();
+      if (r.width < 1 || r.height < 1) return false;
+      var b = bar.getBoundingClientRect();
+      if (b.height < 1) return false;
+      var top = b.top - 8;
+      return !(r.bottom <= top || r.top >= b.bottom || r.right <= b.left || r.left >= b.right);
     }
     function syncBookBar() {
       if (window.innerWidth <= 940) {
@@ -140,14 +144,17 @@
       }
       var blocked = false;
       for (var i = 0; i < blockers.length; i++) {
-        if (blockers[i].getAttribute("data-bar-block") === "1") blocked = true;
+        if (inBarBand(blockers[i])) blocked = true;
       }
-      if (!blocked) blocked = barZoneHitsContent();
       var y = window.scrollY || 0;
       bar.classList.toggle("show", !blocked && y > 520);
     }
+    armWatcher();
     window.addEventListener("scroll", syncBookBar, { passive: true });
-    window.addEventListener("resize", syncBookBar);
+    window.addEventListener("resize", function () {
+      armWatcher();
+      syncBookBar();
+    });
     syncBookBar();
   }
 

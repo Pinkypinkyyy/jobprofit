@@ -1405,7 +1405,10 @@ def test_pricing_anchors_clear_the_fixed_navigation():
     """#pricing and #job-profit must scroll clear of the fixed bar, which is --nav-h tall."""
     css = (ROOT / "styles.css").read_text(encoding="utf-8")
     compact = css.replace(" ", "").replace("\n", "")
-    assert "scroll-padding-top:calc(var(--nav-h)" in compact
+    assert "scroll-margin-top:calc(var(--nav-h)" in compact
+    assert "#pricing,#job-profit,[id^=\"level-\"]" in compact or "#pricing,#job-profit" in compact
+    assert "See plan" in (ROOT / "index.html").read_text(encoding="utf-8")
+    assert "tier::after" not in css
     assert "scroll-padding-bottom:120px" not in compact
     assert "padding-bottom:120px" not in compact
     assert ".scope-cards:has(:target)" not in compact
@@ -1413,6 +1416,7 @@ def test_pricing_anchors_clear_the_fixed_navigation():
     assert "font-size:14px;font-weight:650;color:var(--soft)" in compact
     js = (ROOT / "nav.js").read_text(encoding="utf-8")
     assert "syncBookBar" in js and "IntersectionObserver" in js
+    assert "header, #pinkNav" in js
     assert "revealMobilePlan" in js
 
 

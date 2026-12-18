@@ -436,21 +436,25 @@ def index():
             <div class="tname">Weekly Visibility</div>
             <div class="tprice">$1,950<small> + GST/mo</small></div>
             <p>Includes Job Profit. Snapshot while the job is still on site. No extra-employee charge.</p>
+            <span class="tmore">See plan →</span>
           </a>
           <a class="tier" href="/pricing.html#level-scale">
             <div class="tname">Ready to Scale</div>
             <div class="tprice">from $3,500<small> + GST/mo</small></div>
             <p>Includes Weekly Visibility. Written forecast: hire, draw, hold. Application only. No extra-employee charge.</p>
+            <span class="tmore">See plan →</span>
           </a>
           <a class="tier" href="/pricing.html#level-compliance">
             <div class="tname">Compliance</div>
             <div class="tprice">$550<small> + GST/mo</small></div>
             <p>Financial statements, the business tax return, BAS and IAS, and the ASIC annual review, for one business entity, from a file already in order. Owners' individual tax returns are quoted separately.</p>
+            <span class="tmore">See plan →</span>
           </a>
           <a class="tier" href="/pricing.html#level-service">
             <div class="tname">Service Protection</div>
             <div class="tprice">$990<small> + GST/mo</small></div>
             <p>Books and pay for up to five staff, financial statements, the business tax return, BAS and IAS, FBT, the ASIC annual review for one business entity, and up to two owners' individual tax returns, plus a monthly read on which clients and work made money. Non-project service work. Payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff.</p>
+            <span class="tmore">See plan →</span>
           </a>
         </div>
         <p class="pricing-more"><a href="/pricing.html">Full plans, what is in, what is out, and the FAQ</a></p>
