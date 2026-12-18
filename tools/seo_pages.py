@@ -2,7 +2,7 @@
 
 import re
 
-from shared import ID, IMG_VERSION, trust_line, ORIGIN, faq_node, footer, head, jsonld, nav, service_node, webp_srcset
+from shared import ID, IMG_VERSION, PAYROLL_ABOVE_FIVE, trust_line, ORIGIN, faq_node, footer, head, jsonld, nav, service_node, webp_srcset
 
 STEM_SIZE = {
     "tech-hvac": (838, 1059),
@@ -641,14 +641,14 @@ def payroll():
         "Payroll",
         "Payroll services in Brendale: pay runs, STP and super",
         "Pay runs, Single Touch Payroll and super, done in Xero by a registered tax agent. Since 1 July 2026 super is paid with every pay.",
-        """        <h2>Payday Super changed the rhythm</h2>
+        f"""        <h2>Payday Super changed the rhythm</h2>
         <p>From 1 July 2026 employers pay super guarantee with each pay, at 12% of qualifying earnings, and the fund has to receive it within seven business days. Quarterly super payments are gone, and so is the Small Business Superannuation Clearing House, which closed on 1 July 2026. We run super on the pay cycle so it lands on time.</p>
         <h2>Single Touch Payroll</h2>
         <p>Every pay run is reported to the ATO through Single Touch Payroll from Xero. End of year finalisation is part of the job, so your people's income statements are ready when they need them.</p>
         <h2>Apprentices, staff and subcontractors</h2>
         <p>An apprentice costs more than the hourly rate, and a subcontractor who works like staff can bring super and payroll obligations with them. We show the true cost in the file. Award rates and contracts come from Fair Work, not from us. The Fair Work Ombudsman's pay calculator is the place to check a rate. <a href="/can-i-afford-another-technician/">Can I afford another technician?</a></p>
         <h2>How payroll is priced</h2>
-        <p>Payroll sits inside Job Profit and Ready to Scale. Compliance Foundations does not include payroll processing. The letter sets the scope for one business entity.</p>""",
+        <p>Payroll sits inside Job Profit and Ready to Scale. On Job Profit, {PAYROLL_ABOVE_FIVE} Compliance Foundations does not include payroll processing. The letter sets the scope for one business entity.</p>""",
         [
             (
                 "Do you use Xero Payroll?",

@@ -55,6 +55,16 @@ FORM_ORIGIN = "https://formsubmit.co"
 FORM_EMAIL = ID["office"]["email"]
 FORM_ENDPOINT = f"{FORM_ORIGIN}/{FORM_EMAIL}"
 FORM_AJAX_ENDPOINT = f"{FORM_ORIGIN}/ajax/{FORM_EMAIL}"
+# Job Profit payroll loader. Compliance Foundations does not include payroll.
+# The higher tier is Ready to Scale. Do not describe WhatsApp as part of a plan.
+PAYROLL_ABOVE_FIVE = (
+    "Payroll above five staff is $25 + GST per extra employee per month, "
+    "unless you move up to the higher tier."
+)
+WHATSAPP_URL = "https://wa.me/61452522570"
+WHATSAPP_INVITE = (
+    f'Prefer to text? Message us on WhatsApp at <a href="{WHATSAPP_URL}">0452 522 570</a>.'
+)
 
 CSP = (
     "default-src 'self'; "
@@ -389,6 +399,7 @@ def footer():
           <h2>Contact and legal</h2>
           <a href="tel:+61735446386">(07) 3544 6386</a>
           <a href="mailto:{ID["office"]["email"]}">{ID["office"]["email"]}</a>
+          <p>{WHATSAPP_INVITE}</p>
           <a href="/contact.html">Contact</a>
           <a href="/rights.html">Your rights</a>
           <a href="/privacy.html">Privacy</a>

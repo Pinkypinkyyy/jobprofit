@@ -15,7 +15,7 @@ Human page: https://www.serviceprofit.com.au/pricing.html
 
 - Fee: $1,650 + GST / month
 - Most trade files
-- In: billed hours against quoted hours; cash that is yours once GST, PAYG, super and wages are set aside; books and pay runs inside the plan; tax and BAS held; FBT watched for utes and phones; financial statements, the business tax return, BAS and GST, the ASIC annual review and up to two owners' individual tax returns, for one business entity, as written in the letter
+- In: billed hours against quoted hours; cash that is yours once GST, PAYG, super and wages are set aside; books and pay runs inside the plan; tax and BAS held; FBT watched for utes and phones; financial statements, the business tax return, BAS and GST, the ASIC annual review and up to two owners' individual tax returns, for one business entity, as written in the letter. Payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier.
 - Out: unlimited work, a standing meeting, catch-up of earlier periods. Hospitality venues sit on pinktax.com.au. Queensland, one trading entity.
 
 ## Ready to Scale

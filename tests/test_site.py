@@ -1275,6 +1275,37 @@ def test_homepage_schema_names_both_business_types():
     assert "Weekly Visibility" not in html
 
 
+def test_job_profit_states_the_extra_employee_charge_and_whatsapp_is_only_an_invitation():
+    charge = (
+        "Payroll above five staff is $25 + GST per extra employee per month, "
+        "unless you move up to the higher tier."
+    )
+    pricing = (ROOT / "pricing.html").read_text(encoding="utf-8")
+    assert charge in pricing
+    assert "no extra-employee charge" not in pricing
+    compliance = pricing.split('id="card-compliance"', 1)[1].split("</article>", 1)[0]
+    assert "$25" not in compliance
+    plans = pricing.split('id="job-profit"', 1)[1].split("<footer", 1)[0]
+    assert "WhatsApp" not in plans
+    payroll = (ROOT / "payroll-for-trades" / "index.html").read_text(encoding="utf-8")
+    assert charge in payroll
+    assert charge in (ROOT / "pricing.md").read_text(encoding="utf-8")
+    invite = 'href="https://wa.me/61452522570"'
+    sentence = "Prefer to text? Message us on WhatsApp at"
+    contact = (ROOT / "contact.html").read_text(encoding="utf-8")
+    assert invite in contact and sentence in contact
+    for p in PAGES:
+        html = p.read_text(encoding="utf-8")
+        assert "Liability limited by a scheme approved under Professional Standards Legislation." in html, p.name
+        if 'class="foot"' in html:
+            assert invite in html, p.name
+    # Public mail stays on hello@. Booking account addresses are not page links.
+    for p in PAGES:
+        html = p.read_text(encoding="utf-8")
+        assert "mailto:admin@" not in html, p.name
+        assert "formsubmit.co/admin@" not in html, p.name
+
+
 def test_only_real_enquiries_count_as_leads():
     # 24 Sep 2026 funnel check: a calculator run is not a lead, and a relay
     # rejection (200 with success "false") must not thank the visitor.
