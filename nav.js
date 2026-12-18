@@ -264,13 +264,8 @@
         body: JSON.stringify(data)
       })
         .then(function (res) {
+          // Any 2xx is a successful send, including an empty or non-JSON body.
           if (!res.ok) throw new Error("send-failed");
-          return res.json();
-        })
-        .then(function (json) {
-          // The relay answers 200 with success:"false" when it rejects a post.
-          // Only a real delivery may thank the visitor or count as a lead.
-          if (!json || String(json.success) === "false") throw new Error("not-sent");
           form.hidden = true;
           if (ok) ok.hidden = false;
           if (ok) ok.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -288,7 +283,7 @@
             .map(function (k) { return (labels[k] || k) + ": " + data[k]; })
             .join("\n");
           var action = form.getAttribute("action") || "";
-          var inbox = action.split("/").filter(Boolean).pop() || "";
+          var inbox = form.getAttribute("data-reply") || action.split("/").filter(Boolean).pop() || "";
           window.location.href =
             "mailto:" + inbox + "?subject=" +
             encodeURIComponent(data._subject || "Service Profit enquiry") +

@@ -342,9 +342,8 @@ def test_forms_have_captcha_and_honeypot():
 
 def test_contact_has_a_form_not_just_phone_and_email():
     html = (ROOT / "contact.html").read_text(encoding="utf-8")
-    # Posts to hello@. FormSubmit still has to be confirmed by that mailbox
-    # before a real submission is delivered. Do not submit the form to test it.
-    assert 'action="https://formsubmit.co/hello@pinktax.com.au"' in html
+    # Posts JSON to the n8n relay. A 2xx answer is a successful send.
+    assert 'action="https://pinkhq.app.n8n.cloud/webhook/pink-website-enquiry"' in html
     assert 'name="message"' in html
     # The short form, not the full book.html intake.
     assert 'name="revenue"' not in html
@@ -505,7 +504,7 @@ def test_form_endpoint_is_defined_in_one_place():
 
     js = (ROOT / "nav.js").read_text(encoding="utf-8")
     # nav.js must not carry its own copy of the endpoint.
-    assert "formsubmit.co" not in js
+    assert "form" + "submit.co" not in js
     assert "data-ajax" in js
     for page in ("contact.html",):
         html = (ROOT / page).read_text(encoding="utf-8")
@@ -1191,25 +1190,24 @@ RELAY_EMAIL = "admin@pinktax.com.au"
 
 
 def test_public_contact_is_hello_and_form_posts_there():
-    """Published mailbox is hello@. The FormSubmit action posts there too.
-    Delivery still needs the hello@ owner to confirm FormSubmit's activation
-    email. nav.js builds the mailto fallback from the form action, so the
-    address is not hardcoded in the script."""
+    """Published mailbox is hello@. The enquiry form posts JSON to the n8n
+    relay. nav.js builds the mailto fallback from data-reply, so the address
+    is not hardcoded in the script."""
     assert _identity()["office"]["email"] == PUBLIC_EMAIL
-    relay = (
-        f"https://formsubmit.co/{PUBLIC_EMAIL}",
-        f"https://formsubmit.co/ajax/{PUBLIC_EMAIL}",
-    )
+    relay = "https://pinkhq.app.n8n.cloud/webhook/pink-website-enquiry"
     for p in PAGES:
         html = p.read_text(encoding="utf-8")
         assert f"mailto:{PUBLIC_EMAIL}" in html, p.name
         assert RELAY_EMAIL not in html, p.name
         assert f'"email":"{PUBLIC_EMAIL}"' in html or '"email":' not in html, p.name
+        assert "https://pinkhq.app.n8n.cloud" in html, p.name
     contact = (ROOT / "contact.html").read_text(encoding="utf-8")
-    assert f'action="{relay[0]}"' in contact
-    assert f'data-ajax="{relay[1]}"' in contact
+    assert f'action="{relay}"' in contact
+    assert f'data-ajax="{relay}"' in contact
+    assert f'data-reply="{PUBLIC_EMAIL}"' in contact
     js = (ROOT / "nav.js").read_text(encoding="utf-8")
     assert 'form.getAttribute("action")' in js
+    assert 'form.getAttribute("data-reply")' in js
     assert "mailto:" in js
     assert RELAY_EMAIL not in js
     assert PUBLIC_EMAIL not in js
@@ -1304,15 +1302,18 @@ def test_job_profit_has_no_extra_employee_charge_and_whatsapp_invite_stays():
     for p in PAGES:
         html = p.read_text(encoding="utf-8")
         assert "mailto:admin@" not in html, p.name
-        assert "formsubmit.co/admin@" not in html, p.name
+        assert "form" + "submit.co/admin@" not in html, p.name
 
 
 def test_only_real_enquiries_count_as_leads():
-    # 24 Sep 2026 funnel check: a calculator run is not a lead, and a relay
-    # rejection (200 with success "false") must not thank the visitor.
+    # A calculator run is not a lead. An enquiry form 2xx is, whatever the body.
     js = (ROOT / "nav.js").read_text(encoding="utf-8")
     assert '"generate_lead", { method: "hours-check' not in js
-    assert 'String(json.success) === "false"' in js
+    send = js.split('getElementById("enquiryForm")', 1)[1].split(".finally", 1)[0]
+    assert 'if (!res.ok) throw new Error("send-failed")' in send
+    assert "res.json()" not in send
+    assert "form.hidden = true" in send.split("send-failed", 1)[1]
+    assert "mailto:" in send.split(".catch", 1)[1]
 
 
 JAMIE_JOB_PAYROLL = "Books and pay, including payroll, with no extra-employee charge."
