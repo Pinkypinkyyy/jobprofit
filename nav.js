@@ -103,14 +103,33 @@
     }
   }
 
-  var bar = document.getElementById("bookBar");
-  if (bar) {
-    window.addEventListener("scroll", function () {
-      var y = window.scrollY || 0;
-      var nearFoot = document.documentElement.scrollHeight - window.innerHeight - y < 280;
-      bar.classList.toggle("show", y > 520 && !nearFoot && window.innerWidth > 940);
-    }, { passive: true });
+  function docTop(el) {
+    var y = 0;
+    var node = el;
+    while (node) {
+      y += node.offsetTop || 0;
+      node = node.offsetParent;
+    }
+    return y;
   }
+  function revealMobilePlan() {
+    var id = (location.hash || "").replace(/^#/, "");
+    if (!id) return;
+    var narrow = window.matchMedia("(max-width: 640px)").matches;
+    var target = null;
+    if (id === "job-profit" || id === "level-job") target = document.getElementById("job-profit");
+    else if (id.indexOf("level-") === 0) {
+      target = narrow ? document.querySelector('[data-level="' + id + '"]') : document.getElementById(id);
+    }
+    if (!target) return;
+    var nav = document.getElementById("pinkNav");
+    var navH = nav ? nav.getBoundingClientRect().height : 60;
+    var y = docTop(target) - (navH + 16);
+    window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
+  }
+  window.addEventListener("hashchange", function () { requestAnimationFrame(revealMobilePlan); });
+  window.addEventListener("load", function () { requestAnimationFrame(revealMobilePlan); });
+  requestAnimationFrame(revealMobilePlan);
 
   document.querySelectorAll("[data-event]").forEach(function (el) {
     el.addEventListener("click", function () {

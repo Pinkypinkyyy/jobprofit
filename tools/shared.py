@@ -73,7 +73,8 @@ CSP = (
     # which rings the office. Localsearch confirmed the number to HB by phone
     # on 13 Oct 2026. ad.doubleclick.net and www.googleadservices.com are the
     # container's Google Ads calls (the second keeps the ad click id on ad visits).
-    "script-src 'self' https://www.googletagmanager.com https://connect.facebook.net https://trkcall.com; "
+    "script-src 'self' https://www.googletagmanager.com https://connect.facebook.net https://trkcall.com "
+    "'sha256-Dm5ekHE0OM1/9orgwTG7Kj8mXfCPPTr5lg/eaMU6prI='; "
     "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com "
     "https://analytics.google.com https://www.googletagmanager.com https://s.trkcall.com "
     "https://stats.g.doubleclick.net https://ad.doubleclick.net https://www.googleadservices.com https://www.google.com https://www.google.com.au "
@@ -235,11 +236,46 @@ def service_profit_node():
             "@type": "OfferCatalog",
             "name": "Service Profit plans",
             "itemListElement": [
-                {"@type": "Offer", "name": "Job Profit", "price": "1650.00", "priceCurrency": "AUD", "url": f"{ORIGIN}/pricing.html#level-job"},
-                {"@type": "Offer", "name": "Weekly Visibility", "price": "1950.00", "priceCurrency": "AUD", "url": f"{ORIGIN}/pricing.html#level-weekly"},
-                {"@type": "Offer", "name": "Ready to Scale", "price": "3500.00", "priceCurrency": "AUD", "url": f"{ORIGIN}/pricing.html#level-scale"},
-                {"@type": "Offer", "name": "Compliance", "price": "550.00", "priceCurrency": "AUD", "url": f"{ORIGIN}/pricing.html#level-compliance"},
-                {"@type": "Offer", "name": "Service Protection", "price": "990.00", "priceCurrency": "AUD", "url": f"{ORIGIN}/pricing.html#level-service"},
+                {
+                    "@type": "Offer",
+                    "name": "Job Profit",
+                    "description": "Billed hours versus quoted hours. Books and pay, including payroll, with no extra-employee charge. How much of the bank is actually yours. Tax and BAS held.",
+                    "price": "1650.00",
+                    "priceCurrency": "AUD",
+                    "url": f"{ORIGIN}/pricing.html#level-job",
+                },
+                {
+                    "@type": "Offer",
+                    "name": "Weekly Visibility",
+                    "description": "Includes Job Profit. Snapshot while the job is still on site. No extra-employee charge.",
+                    "price": "1950.00",
+                    "priceCurrency": "AUD",
+                    "url": f"{ORIGIN}/pricing.html#level-weekly",
+                },
+                {
+                    "@type": "Offer",
+                    "name": "Ready to Scale",
+                    "description": "Includes Weekly Visibility. Written forecast: hire, draw, hold. Application only. No extra-employee charge.",
+                    "price": "3500.00",
+                    "priceCurrency": "AUD",
+                    "url": f"{ORIGIN}/pricing.html#level-scale",
+                },
+                {
+                    "@type": "Offer",
+                    "name": "Compliance",
+                    "description": "Financial statements, the business tax return, BAS and IAS, and the ASIC annual review, for one business entity, from a file already in order. Owners' individual tax returns are quoted separately.",
+                    "price": "550.00",
+                    "priceCurrency": "AUD",
+                    "url": f"{ORIGIN}/pricing.html#level-compliance",
+                },
+                {
+                    "@type": "Offer",
+                    "name": "Service Protection",
+                    "description": "Books and pay for up to five staff, financial statements, the business tax return, BAS and IAS, FBT, the ASIC annual review for one business entity, and up to two owners' individual tax returns, plus a monthly read on which clients and work made money. Non-project service work. Payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff.",
+                    "price": "990.00",
+                    "priceCurrency": "AUD",
+                    "url": f"{ORIGIN}/pricing.html#level-service",
+                },
             ],
         },
         "areaServed": [
@@ -482,14 +518,6 @@ def hour_waterfall():
         </svg>
         <p class="chart-foot">Then parts. Then overhead. Then profit, if the billed hours actually landed.</p>
       </figure>
-"""
-
-
-def sticky():
-    return """  <div class="sticky-book" id="bookBar">
-    <span>Book 15 minutes. See if we can take the file.</span>
-    <a class="btn btn-primary" href="/book.html" data-event="sticky-book">Book a call</a>
-  </div>
 """
 
 

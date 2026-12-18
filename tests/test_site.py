@@ -1281,10 +1281,11 @@ def test_job_profit_has_no_extra_employee_charge_and_whatsapp_invite_stays():
     )
     pricing = (ROOT / "pricing.html").read_text(encoding="utf-8")
     assert "no extra-employee charge" in pricing
-    job = pricing.split('id="level-job"', 1)[1].split('id="level-weekly"', 1)[0]
+    table = pricing.split("<table", 1)[1].split("</table>", 1)[0]
+    job = table.split(">Job Profit<", 1)[1].split(">Weekly Visibility<", 1)[0]
     assert "no extra-employee charge" in job
     assert "$25" not in job
-    service = pricing.split('id="level-service"', 1)[1].split("</table>", 1)[0]
+    service = table.split(">Service Protection<", 1)[1]
     assert charge in service
     assert "We review the plan once you reach 10 to 15 staff." in service
     payroll = (ROOT / "payroll-for-trades" / "index.html").read_text(encoding="utf-8")
@@ -1312,6 +1313,182 @@ def test_only_real_enquiries_count_as_leads():
     js = (ROOT / "nav.js").read_text(encoding="utf-8")
     assert '"generate_lead", { method: "hours-check' not in js
     assert 'String(json.success) === "false"' in js
+
+
+JAMIE_JOB_PAYROLL = "Books and pay, including payroll, with no extra-employee charge."
+JAMIE_SERVICE_SHORT = (
+    "Books and pay for up to five staff, financial statements, the business tax return, "
+    "BAS and IAS, FBT, the ASIC annual review for one business entity, and up to two "
+    "owners' individual tax returns, plus a monthly read on which clients and work made money."
+)
+JAMIE_EXTRA_EMPLOYEE = (
+    "Payroll above five staff is $25 + GST per extra employee per month, "
+    "unless you move up to the higher tier."
+)
+JAMIE_BOOKKEEPING = (
+    "Need bookkeeping too? Move to Service Protection or Margin Protection at $990."
+)
+# Full rows stay on the pricing page. Homepage cards must not grow to match them.
+JAMIE_JOB_ROW = (
+    "Billed hours vs quoted hours. Cash that is yours vs GST, PAYG, super, wages. "
+    "FBT watched in the file. Books and pay, including payroll, with no extra-employee charge. "
+    "Financial statements, the business tax return, BAS and GST, the ASIC annual review for one "
+    "business entity, and up to two owners' individual tax returns."
+)
+
+
+def _homepage_pricing_section():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    return html.split('<section class="band" id="pricing">', 1)[1].split("</section>", 1)[0]
+
+
+def test_homepage_pricing_cards_follow_jamies_table():
+    """Homepage cards stay short. They name Jamie's missing lines without pasting the pricing-page rows."""
+    section = _homepage_pricing_section()
+    job = section.split('id="job-profit"', 1)[1].split('<div class="tiers">', 1)[0]
+    tiers = section.split('<div class="tiers">', 1)[1]
+
+    assert JAMIE_JOB_PAYROLL in job
+    assert JAMIE_JOB_ROW not in job
+    assert job.count("that is Compliance at $550 + GST a month") == 1
+    assert "Books and pay runs sit inside the plan" not in job
+    assert "Books and pay handled." not in job
+    assert "$25" not in job
+    assert "BAS and GST" in job
+    assert "BAS and IAS" not in job
+    assert "<b>Billed time:</b> quoted hours versus hours on the tools, each week. If a job ran long, the next quote should not repeat it." in job
+    assert "<b>Cash that is yours:</b> unfinished work, GST, PAYG, super and wages pulled apart so you know what you can spend." in job
+    assert "<b>Utes, phones, FBT:</b> watched in the file. Not left as a June surprise." in job
+    assert "<b>Financial statements:</b> the business tax return, BAS and GST, the ASIC annual review, and up to two owners' individual tax returns, for one business entity, as written in the letter." in job
+    assert "<b>Financial statements, the business tax return" not in job
+
+    def tier_after(name):
+        return tiers.split(f">{name}</div>", 1)[1].split('<a class="tier"', 1)[0]
+
+    weekly = tier_after("Weekly Visibility")
+    scale = tier_after("Ready to Scale")
+    compliance = tier_after("Compliance")
+    service = tiers.split(">Service Protection</div>", 1)[1]
+
+    assert "Includes Job Profit. Snapshot while the job is still on site. No extra-employee charge." in weekly
+    assert "Open-ended project work unless scoped." not in weekly
+    assert "$1,950<small> + GST/mo</small>" in weekly
+    assert "GST / month" not in weekly
+
+    assert "Includes Weekly Visibility. Written forecast: hire, draw, hold. Application only. No extra-employee charge." in scale
+    assert "Unlimited work." not in scale
+    assert "from $3,500<small> + GST/mo</small>" in scale
+    assert "/ month, from" not in scale
+    assert "$3,500 + GST/mo, from" not in scale
+
+    assert "BAS and IAS" in compliance
+    assert "BAS and GST" not in compliance
+    assert "from a file already in order." in compliance
+    assert "from a file that is already in order" not in compliance
+    assert "$550<small> + GST/mo</small>" in compliance
+
+    assert JAMIE_SERVICE_SHORT in service
+    assert "Non-project service work." in service
+    assert JAMIE_EXTRA_EMPLOYEE in service
+    assert "We review the plan once you reach 10 to 15 staff." in service
+    assert "Extra entities" not in service
+    assert "$990<small> + GST/mo</small>" in service
+
+    order = ["Weekly Visibility", "Ready to Scale", "Compliance", "Service Protection"]
+    positions = [tiers.index(name) for name in order]
+    assert positions == sorted(positions)
+    assert "/ month, from" not in section
+    assert "$1,650<small> + GST/mo</small>" in job
+
+
+def test_pricing_anchors_clear_the_fixed_navigation():
+    """#pricing and #job-profit must scroll clear of the fixed bar, which is --nav-h tall."""
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    compact = css.replace(" ", "").replace("\n", "")
+    assert "scroll-padding-top:calc(var(--nav-h)" in compact
+    assert "See plan" in (ROOT / "index.html").read_text(encoding="utf-8")
+    assert "tier::after" not in css
+    assert "scroll-padding-bottom:120px" not in compact
+    assert "padding-bottom:120px" not in compact
+    assert ".scope-cards:has(:target)" not in compact
+    assert ".feat.fprice,.tier.tprice,.scope.price,.scope-card.price{font-weight:650" in compact
+    assert "font-size:14px;font-weight:650;color:var(--soft)" in compact
+    js = (ROOT / "nav.js").read_text(encoding="utf-8")
+    assert "revealMobilePlan" in js
+    assert "bookBar" not in js and "sticky-book" not in js and "syncBookBar" not in js
+
+
+def test_no_desktop_booking_bar():
+    """The floating booking bar is gone. Booking stays on the page buttons and the menu."""
+    html_pages = [p.read_text(encoding="utf-8") for p in ROOT.glob("*.html")]
+    html_pages += [p.read_text(encoding="utf-8") for p in ROOT.glob("*/*.html")]
+    for html in html_pages:
+        assert 'id="bookBar"' not in html
+        assert "sticky-book" not in html
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    assert "sticky-book" not in css
+    assert "bookBar" not in (ROOT / "nav.js").read_text(encoding="utf-8")
+    shared = (ROOT / "tools" / "shared.py").read_text(encoding="utf-8")
+    assert "def sticky(" not in shared and "bookBar" not in shared
+
+
+def test_homepage_faq_schema_and_llms_follow_jamies_pricing():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert "What is in Service Protection?" in html
+    faq = html.split('id="faq"', 1)[1].split("</section>", 1)[0]
+    assert JAMIE_JOB_PAYROLL in faq
+    assert JAMIE_SERVICE_SHORT in faq
+    assert JAMIE_EXTRA_EMPLOYEE in faq
+    assert "We review the plan once you reach 10 to 15 staff." in faq
+    assert JAMIE_BOOKKEEPING in faq
+    assert "Books and pay runs, tax and BAS held" not in faq
+    job_card = html.split('id="job-profit"', 1)[1].split('<div class="tiers">', 1)[0]
+    assert "$25" not in job_card
+
+    offers = []
+    for node in _ld_blocks(html):
+        catalog = node.get("hasOfferCatalog")
+        if catalog is None and node.get("department"):
+            catalog = node["department"][0].get("hasOfferCatalog")
+        if catalog:
+            offers.extend(catalog["itemListElement"])
+    by_name = {offer["name"]: offer for offer in offers}
+    assert JAMIE_JOB_PAYROLL in by_name["Job Profit"]["description"]
+    assert "$25" not in by_name["Job Profit"]["description"]
+    assert "BAS and IAS" not in by_name["Job Profit"]["description"]
+    assert JAMIE_SERVICE_SHORT in by_name["Service Protection"]["description"]
+    assert JAMIE_EXTRA_EMPLOYEE in by_name["Service Protection"]["description"]
+    assert "We review the plan once you reach 10 to 15 staff." in by_name["Service Protection"]["description"]
+    assert "BAS and IAS" in by_name["Compliance"]["description"]
+    assert "Includes Job Profit. Snapshot while the job is still on site. No extra-employee charge." in by_name["Weekly Visibility"]["description"]
+    assert "No extra-employee charge." in by_name["Ready to Scale"]["description"]
+    assert by_name["Ready to Scale"]["price"] == "3500.00"
+
+    llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    assert JAMIE_JOB_PAYROLL in llms
+    assert JAMIE_EXTRA_EMPLOYEE in llms
+    assert JAMIE_BOOKKEEPING in llms
+    # The pricing page table stays on Jamie's rows. BAS labels are not standardised.
+    page = (ROOT / "pricing.html").read_text(encoding="utf-8")
+    table = page.split("<table", 1)[1].split("</table>", 1)[0]
+    cards = page.split('<div class="scope-cards">', 1)[1].split('<div class="addon"', 1)[0]
+    job_row = table.split(">Job Profit<", 1)[1].split(">Weekly Visibility<", 1)[0]
+    compliance_row = table.split(">Compliance<", 1)[1].split(">Service Protection<", 1)[0]
+    service_row = table.split(">Service Protection<", 1)[1]
+    assert "BAS and GST" in job_row and "BAS and IAS" not in job_row
+    assert "BAS and IAS" in compliance_row
+    assert JAMIE_BOOKKEEPING in compliance_row
+    assert JAMIE_JOB_ROW in job_row
+    assert "from $3,500 + GST/mo" in table
+    assert "/ month, from" not in page
+    assert "$3,500 + GST/mo, from" not in page
+    assert "No extra-employee charge." in table.split(">Weekly Visibility<", 1)[1].split(">Ready to Scale<", 1)[0]
+    assert "We review the plan once you reach 10 to 15 staff." in service_row
+    for anchor in ("level-job", "level-weekly", "level-scale", "level-compliance", "level-service"):
+        assert f'id="{anchor}"' in table
+        assert f'data-level="{anchor}"' in cards
+    assert "is-job-repeat" in cards
+    assert 'id="level-' not in cards
 
 
 # Must stay at the very bottom: CI runs this file as a script, and any test
