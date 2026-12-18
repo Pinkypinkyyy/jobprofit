@@ -56,7 +56,7 @@ FORM_AJAX_ENDPOINT = FORM_ENDPOINT
 # WhatsApp is a contact invitation, not a plan inclusion.
 WHATSAPP_URL = "https://wa.me/61452522570"
 WHATSAPP_INVITE = (
-    f'Prefer to text? Message us on WhatsApp at <a href="{WHATSAPP_URL}">0452 522 570</a>.'
+    f'Prefer to text? Message us on WhatsApp at <span class="wa-keep"><a href="{WHATSAPP_URL}">0452 522 570</a>.</span>'
 )
 
 CSP = (
