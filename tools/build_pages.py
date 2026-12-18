@@ -291,7 +291,7 @@ def index():
         "Accountants Brendale | Tax, BAS and bookkeeping for trades",
         "Accountants and registered tax agents in Brendale for air con, electrical and construction businesses. Tax, BAS, bookkeeping and payroll. Queensland.",
         "/",
-        extra=jsonld(business_node()) + jsonld(website_node()) + jsonld(faq_node(HOME_FAQ)),
+        extra=jsonld(business_node(include_founder=False)) + jsonld(website_node()) + jsonld(faq_node(HOME_FAQ)),
     )
     home_faqs = "\n".join(
         f"          <details><summary>{q}</summary><p>{a}</p></details>" for q, a in HOME_FAQ
@@ -700,8 +700,8 @@ def pricing():
 
 def why():
     h = head(
-        "Meet Huong Bui, registered tax agent | Service Profit",
-        "Huong Bui, Master of Professional Accounting (Griffith), Registered Tax Agent 26284368. More than ten years in the books. Income tax, FBT, financial statements, BAS.",
+        "About Service Profit | Service Profit",
+        "Service Profit is Pink Accounting’s line for HVAC, electrical and construction service businesses in Queensland. Pink Accounting & Tax Solutions Pty Ltd, ABN 51 682 301 891, Registered Tax Agent 26284368, Brendale QLD.",
         "/why.html",
     )
     body = f"""{nav("why")}

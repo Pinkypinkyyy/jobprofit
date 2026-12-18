@@ -141,15 +141,18 @@ def _same_as():
     return [GBP, FB, LI, *instagram]
 
 
-def business_node():
+def business_node(include_founder=True):
     """The one firm. Same @id as pinktax.com.au, so Google sees one business
     with two service lines, not two businesses at Shop 15A.
 
     AccountingService is already a LocalBusiness subtype. Both types are
     named on this node so a second address-bearing business is not created.
+
+    The published homepage on main does not name a founder. Contact already
+    does, so only the homepage call passes include_founder=False.
     """
     o = ID["office"]
-    return {
+    node = {
         "@context": "https://schema.org",
         "@type": [ID["schema"]["type"], "LocalBusiness"],
         "@id": ID["schema"]["organization_id"],
@@ -167,7 +170,6 @@ def business_node():
             "opens": o["hours"]["opens"],
             "closes": o["hours"]["closes"],
         },
-        "founder": {"@type": "Person", "name": "Huong Bui"},
         "taxID": ID["legal"]["abn"].replace(" ", ""),
         "identifier": ID["legal"]["tax_agent_number"],
         "sameAs": _same_as(),
@@ -178,6 +180,9 @@ def business_node():
         ],
         "department": [service_profit_node()],
     }
+    if include_founder:
+        node["founder"] = {"@type": "Person", "name": "Huong Bui"}
+    return node
 
 
 def postal_address():
