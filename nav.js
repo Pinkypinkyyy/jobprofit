@@ -288,7 +288,7 @@
             .map(function (k) { return (labels[k] || k) + ": " + data[k]; })
             .join("\n");
           var action = form.getAttribute("action") || "";
-          var inbox = action.split("/").filter(Boolean).pop() || "";
+          var inbox = form.getAttribute("data-reply") || action.split("/").filter(Boolean).pop() || "";
           window.location.href =
             "mailto:" + inbox + "?subject=" +
             encodeURIComponent(data._subject || "Service Profit enquiry") +

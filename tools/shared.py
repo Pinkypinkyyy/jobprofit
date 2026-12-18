@@ -47,14 +47,12 @@ GTAG = "GT-WVXQ29L2"
 META_PIXEL = ""
 
 # Where the enquiry forms post. The CSP, both form actions and the ajax path
-# in nav.js all derive from here. Growth intake is hello@ (identity.json).
-# FormSubmit will not deliver to a new address until the mailbox owner opens
-# the confirmation email FormSubmit sends and clicks the activation link.
-# Do not submit the form to trigger that email.
-FORM_ORIGIN = "https://formsubmit.co"
+# in nav.js all derive from here. The relay accepts the same JSON body and
+# answers 200 with {"ok": true}. Any 2xx is a successful send.
+FORM_ORIGIN = "https://pinkhq.app.n8n.cloud"
 FORM_EMAIL = ID["office"]["email"]
-FORM_ENDPOINT = f"{FORM_ORIGIN}/{FORM_EMAIL}"
-FORM_AJAX_ENDPOINT = f"{FORM_ORIGIN}/ajax/{FORM_EMAIL}"
+FORM_ENDPOINT = f"{FORM_ORIGIN}/webhook/pink-website-enquiry"
+FORM_AJAX_ENDPOINT = FORM_ENDPOINT
 # WhatsApp is a contact invitation, not a plan inclusion.
 WHATSAPP_URL = "https://wa.me/61452522570"
 WHATSAPP_INVITE = (
@@ -565,7 +563,7 @@ def hours_check():
 
 
 def short_enquiry_form(prefix="contact", next_page="/contact.html"):
-    return f"""      <form class="enquiry" id="enquiryForm" action="{FORM_ENDPOINT}" method="POST" data-ajax="{FORM_AJAX_ENDPOINT}" data-event="{prefix}-form">
+    return f"""      <form class="enquiry" id="enquiryForm" action="{FORM_ENDPOINT}" method="POST" data-ajax="{FORM_AJAX_ENDPOINT}" data-reply="{FORM_EMAIL}" data-event="{prefix}-form">
         <input type="hidden" name="_subject" value="Service Profit enquiry">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="true">
