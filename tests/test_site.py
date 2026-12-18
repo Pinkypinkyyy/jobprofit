@@ -1370,12 +1370,14 @@ def test_homepage_pricing_cards_follow_jamies_table():
     compliance = tier_after("Compliance")
     service = tiers.split(">Service Protection</div>", 1)[1]
 
-    assert "Includes Job Profit. Snapshot while the job is still on site. No extra-employee charge." in weekly
+    assert "Includes Job Profit. Snapshot while the job is still on site." in weekly
+    assert "No extra-employee charge." not in weekly
     assert "Open-ended project work unless scoped." not in weekly
     assert "$1,950<small> + GST/mo</small>" in weekly
     assert "GST / month" not in weekly
 
-    assert "Includes Weekly Visibility. Written forecast: hire, draw, hold. Application only. No extra-employee charge." in scale
+    assert "Includes Weekly Visibility. Written forecast: hire, draw, hold. Application only." in scale
+    assert "No extra-employee charge." not in scale
     assert "Unlimited work." not in scale
     assert "from $3,500<small> + GST/mo</small>" in scale
     assert "/ month, from" not in scale
@@ -1482,8 +1484,10 @@ def test_homepage_faq_schema_and_llms_follow_jamies_pricing():
     assert JAMIE_EXTRA_EMPLOYEE in by_name["Service Protection"]["description"]
     assert "We review the plan once you reach 10 to 15 staff." in by_name["Service Protection"]["description"]
     assert "BAS and IAS" in by_name["Compliance"]["description"]
-    assert "Includes Job Profit. Snapshot while the job is still on site. No extra-employee charge." in by_name["Weekly Visibility"]["description"]
-    assert "No extra-employee charge." in by_name["Ready to Scale"]["description"]
+    assert "Includes Job Profit. Snapshot while the job is still on site." in by_name["Weekly Visibility"]["description"]
+    assert "No extra-employee charge." not in by_name["Weekly Visibility"]["description"]
+    assert "No extra-employee charge." not in by_name["Ready to Scale"]["description"]
+    assert "Application only." in by_name["Ready to Scale"]["description"]
     assert by_name["Ready to Scale"]["price"] == "3500.00"
 
     llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
@@ -1504,7 +1508,9 @@ def test_homepage_faq_schema_and_llms_follow_jamies_pricing():
     assert "from $3,500 + GST/mo" in table
     assert "/ month, from" not in page
     assert "$3,500 + GST/mo, from" not in page
-    assert "No extra-employee charge." in table.split(">Weekly Visibility<", 1)[1].split(">Ready to Scale<", 1)[0]
+    assert "No extra-employee charge." not in table.split(">Weekly Visibility<", 1)[1].split(">Ready to Scale<", 1)[0]
+    assert "No extra-employee charge." not in table.split(">Ready to Scale<", 1)[1].split(">Compliance<", 1)[0]
+    assert "Books and pay, including payroll, with no extra-employee charge." in page
     assert "We review the plan once you reach 10 to 15 staff." in service_row
     for anchor in ("level-job", "level-weekly", "level-scale", "level-compliance", "level-service"):
         assert f'id="{anchor}"' in table
