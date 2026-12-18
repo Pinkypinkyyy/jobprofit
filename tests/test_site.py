@@ -1306,11 +1306,14 @@ def test_job_profit_has_no_extra_employee_charge_and_whatsapp_invite_stays():
 
 
 def test_only_real_enquiries_count_as_leads():
-    # 24 Sep 2026 funnel check: a calculator run is not a lead, and a relay
-    # rejection (200 with success "false") must not thank the visitor.
+    # A calculator run is not a lead. An enquiry form 2xx is, whatever the body.
     js = (ROOT / "nav.js").read_text(encoding="utf-8")
     assert '"generate_lead", { method: "hours-check' not in js
-    assert 'String(json.success) === "false"' in js
+    send = js.split('getElementById("enquiryForm")', 1)[1].split(".finally", 1)[0]
+    assert 'if (!res.ok) throw new Error("send-failed")' in send
+    assert "res.json()" not in send
+    assert "form.hidden = true" in send.split("send-failed", 1)[1]
+    assert "mailto:" in send.split(".catch", 1)[1]
 
 
 JAMIE_JOB_PAYROLL = "Books and pay, including payroll, with no extra-employee charge."
