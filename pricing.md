@@ -1,6 +1,6 @@
 # Service Profit fees
 
-Monthly, exclusive of GST, for one trading entity unless the letter says otherwise. Same plans for technical service businesses: air conditioning and refrigeration, electrical and construction services. The letter is the quote.
+Monthly, exclusive of GST, for one trading entity unless the letter says otherwise. Same plans for air con, electrical and construction services, including construction companies, builders and head contractors. The letter is the quote.
 
 Human page: https://www.serviceprofit.com.au/pricing.html
 
@@ -14,9 +14,9 @@ Human page: https://www.serviceprofit.com.au/pricing.html
 ## Job Profit
 
 - Fee: $1,650 + GST / month
-- Most technical service files
+- Most trade files
 - In: billed hours against quoted hours; cash that is yours once GST, PAYG, super and wages are set aside; books and pay runs inside the plan; tax and BAS held; FBT watched for utes and phones; financial statements, the business tax return, BAS and GST, the ASIC annual review and up to two owners' individual tax returns, for one business entity, as written in the letter
-- Out: unlimited work, a standing meeting, head contracting or builder files, hospitality or retail files, catch-up of earlier periods. Queensland, one trading entity.
+- Out: unlimited work, a standing meeting, catch-up of earlier periods. Hospitality venues sit on pinktax.com.au. Queensland, one trading entity.
 
 ## Ready to Scale
 

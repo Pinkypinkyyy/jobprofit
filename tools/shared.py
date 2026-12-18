@@ -204,7 +204,7 @@ def service_profit_node():
         "priceRange": "$$",
         "sameAs": [FB, LI],
         "knowsAbout": [
-            "air conditioning accounting",
+            "HVAC accounting",
             "air conditioning accountant",
             "electrical contractors",
             "electrician accountant",
@@ -292,7 +292,7 @@ def website_node():
 
 # HB 24 Sep 2026: every service one click away from any page.
 SERVICE_MENU = (
-    ("/services/", "All services", "Everything we do for technical service businesses"),
+    ("/services/", "All services", "Everything we do for trade businesses"),
     ("/tax-agent-for-trades/", "Tax agent and tax planning", "Returns, planning before 30 June, FBT, TPAR"),
     ("/bas-and-gst-for-trades/", "BAS and GST", "Lodged by a registered tax agent"),
     ("/bookkeeping-and-xero-for-trades/", "Bookkeeping and Xero setup", "Bank reconciled, job software feeding Xero"),
@@ -305,7 +305,7 @@ def trust_line():
     """HB 24 Sep 2026: who we are, the price and the registration, under every hero button."""
     return (
         '      <p class="trust-line">Accountants, bookkeepers and tax agents. From $550 + GST a month; '
-        f'most technical service files $1,650. Registered tax agent {ID["legal"]["tax_agent_number"]}, Brendale.</p>'
+        f'most trade files $1,650. Registered tax agent {ID["legal"]["tax_agent_number"]}, Brendale.</p>'
     )
 
 
@@ -360,7 +360,7 @@ def footer():
       <div class="grid">
         <div>
           <img src="/assets/logo-white.png" alt="pink">
-          <p class="blurb">Service Profit is Pink Accounting’s line for technical service businesses: air conditioning and refrigeration, electrical and construction services. Brendale. Brisbane. Queensland. Registered Tax Agent 26284368.</p>
+          <p class="blurb">Service Profit is Pink Accounting’s line for HVAC, electrical and construction service businesses. Brendale. Brisbane. Queensland. Registered Tax Agent 26284368.</p>
         </div>
         <div>
           <h2>Explore</h2>

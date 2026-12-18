@@ -253,11 +253,11 @@ def picture(stem, alt, extra="", lazy=False, sizes="(max-width:940px) 100vw, 55v
 HOME_FAQ = [
     (
         "Who is Service Profit for?",
-        "Technical service businesses: air conditioning and refrigeration, electrical and construction services. Queensland, one trading entity. We do construction services, not head contracting. A hospitality venue is pinktax.com.au.",
+        "Trades: HVAC, electrical and construction, including construction companies, builders and head contractors. Queensland, one trading entity. A hospitality venue is pinktax.com.au.",
     ),
     (
         "What are the plans?",
-        "Three plans, plus GST a month. Compliance Foundations is $550. Job Profit is $1,650, which is where most technical service files sit. Ready to Scale is from $3,500 per business, application only.",
+        "Three plans, plus GST a month. Compliance Foundations is $550. Job Profit is $1,650, which is where most trade files sit. Ready to Scale is from $3,500 per business, application only.",
     ),
     (
         "What is in Compliance Foundations?",
@@ -288,8 +288,8 @@ HOME_FAQ = [
 
 def index():
     h = head(
-        "Accountants Brendale | Tax, BAS and bookkeeping for technical service businesses",
-        "Accountants and registered tax agents in Brendale for technical service businesses. Tax, BAS, bookkeeping and payroll. Queensland.",
+        "Accountants Brendale | Tax, BAS and bookkeeping for trades",
+        "Accountants and registered tax agents in Brendale for air con, electrical and construction businesses. Tax, BAS, bookkeeping and payroll. Queensland.",
         "/",
         extra=jsonld(business_node()) + jsonld(website_node()) + jsonld(faq_node(HOME_FAQ)),
     )
@@ -304,14 +304,14 @@ def index():
 {picture("electrical", "Electrical switchboard", ' data-trade="electrical" aria-hidden="true" inert', True, "100vw")}
 {picture("construction", "Construction services fit-out", ' data-trade="construction" aria-hidden="true" inert', True, "100vw")}
         <div class="hero-scrim"></div>
-        <div class="cap" id="stageCap">Technical service businesses</div>
+        <div class="cap" id="stageCap">HVAC</div>
       </div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="kicker">Pink Accounting. Brendale.</p>
           <h1>Accountants, bookkeepers and tax agents in Brendale</h1>
-          <p class="entity">Pink Accounting is a registered tax agent, number 26284368, in Brendale. Service Profit is for technical service businesses: air conditioning and refrigeration, electrical and construction services, in Brisbane and South East Queensland. The plans are Compliance Foundations at $550, Job Profit at $1,650, and Ready to Scale from $3,500, plus GST a month.</p>
-          <p class="hook">For technical service businesses: air conditioning and refrigeration, electrical and construction services.</p>
+          <p class="entity">Pink Accounting is a registered tax agent, number 26284368, in Brendale. Service Profit is for trades: HVAC, electrical and construction, including construction companies, builders and head contractors, in Brisbane and South East Queensland. The plans are Compliance Foundations at $550, Job Profit at $1,650, and Ready to Scale from $3,500, plus GST a month.</p>
+          <p class="hook">For air con, electrical and construction businesses.</p>
           <p class="lead">You quoted 6 hours. You did 9. Every Monday we show you which jobs paid, then do the tax, BAS, books and payroll.</p>
           <div class="cta">
             <a class="btn btn-primary" href="/book.html" data-event="hero-book">Book 15 minutes</a>
@@ -346,7 +346,7 @@ def index():
             <span class="eyebrow">A fit</span>
             <h3>Yes, if</h3>
             <ul class="ticks">
-              <li><a href="/air-conditioning-accountant-brisbane/">Air con and refrigeration</a>, <a href="/electrician-accountant-brisbane/">electrical</a>, or <a href="/construction-services-accountant-brisbane/">construction services</a> meaning fit-out, maintenance and installation</li>
+              <li><a href="/air-conditioning-accountant-brisbane/">Air con and refrigeration</a>, <a href="/electrician-accountant-brisbane/">electrical</a>, or <a href="/construction-services-accountant-brisbane/">construction</a>: construction companies, builders, head contractors, fit-out, maintenance and installation</li>
               <li>Queensland, and one trading entity</li>
               <li>You have people on the tools, staff or subcontractors, or you are about to put someone on</li>
               <li>You quote work and you could not say, today, which of last month's jobs actually made money</li>
@@ -356,7 +356,6 @@ def index():
             <span class="eyebrow">Not a fit</span>
             <h3>No, if</h3>
             <ul class="ticks is-no">
-              <li>You are a builder. We do construction services, not head contracting</li>
               <li>You run a hospitality venue. That is <a href="https://pinktax.com.au/">pinktax.com.au</a>.</li>
               <li>You only want the annual return lodged. That is Compliance Foundations at $550 + GST a month and we will say so on the call</li>
               <li>You want a monthly meeting and unlimited work for one fee. That is not what this is</li>
@@ -412,7 +411,7 @@ def index():
           <span class="eyebrow">Fees</span>
           <h2>$1,650 + GST a month for most files.</h2>
           <p>That is Job Profit. Billed hours, cash, tax and BAS. Not unlimited work. The letter is the quote.</p>
-          <p class="sec-note">The names, once: <b>Pink Accounting</b> is the firm and the registered tax agent. <b>Service Profit</b> is what we do for technical service businesses. <b>Job Profit</b> is the plan most files sit on.</p>
+          <p class="sec-note">The names, once: <b>Pink Accounting</b> is the firm and the registered tax agent. <b>Service Profit</b> is what we do for trade and service businesses. <b>Job Profit</b> is the plan most files sit on.</p>
         </div>
         <div class="feat" id="job-profit">
           <div>
@@ -481,7 +480,7 @@ def index():
         <div>
           <span class="eyebrow">Pink Accounting</span>
           <h2>The firm behind Service Profit.</h2>
-          <p>Service Profit is Pink Accounting&rsquo;s line for technical service businesses: air conditioning and refrigeration, electrical and construction services. Pink Accounting &amp; Tax Solutions Pty Ltd, ABN 51 682 301 891, Registered Tax Agent 26284368. Brendale, Queensland. The file is held by the firm, not by one diary.</p>
+          <p>Service Profit is Pink Accounting&rsquo;s line for HVAC, electrical and construction service businesses, including construction companies, builders and head contractors. Pink Accounting &amp; Tax Solutions Pty Ltd, ABN 51 682 301 891, Registered Tax Agent 26284368. Brendale, Queensland. The file is held by the firm, not by one diary.</p>
           <p>You call because the quotes and the bank no longer match, and you do not have time to sit in Xero. We take the file. You stay on the jobs.</p>
           <p>Check 26284368 on the <a href="https://www.tpb.gov.au/public-register" rel="noopener">TPB public register</a>. What else we must tell you is on <a href="/disclosure">our disclosures page</a>.</p>
           <div class="creds"><a href="/why.html">Read more about Service Profit</a></div>
@@ -518,8 +517,8 @@ def index():
 
 def system():
     h = head(
-        "Job costing for technical service businesses | Service Profit",
-        "Billed hours, staff versus contractors, cash that is yours, tax and BAS held. Service Profit for technical service businesses in Queensland.",
+        "Job costing for trades | Service Profit",
+        "Billed hours, staff versus contractors, cash that is yours, tax and BAS held. Service Profit for HVAC, electrical and construction services in Queensland.",
         "/system.html",
         extra=jsonld(faq_node(SYSTEM_FAQ)),
     )
@@ -530,7 +529,7 @@ def system():
   <main id="main">
     <section class="page" style="padding-bottom:0">
       <div class="wrap">
-        <span class="eyebrow">Accountants, bookkeepers and tax agents for technical service businesses</span>
+        <span class="eyebrow">Accountants, bookkeepers and tax agents for trades</span>
         <h1>Is $150 + GST an hour enough to relax?</h1>
         <p class="lead">That is a billed hour. It is not profit. GST comes off. Then the person on the tools, staff or contractor. Then parts. Then the business. We hold that picture, and we hold tax and BAS, so you can stay on the jobs.</p>
         <div class="cta">
@@ -608,7 +607,7 @@ def system():
 
 def pricing():
     h = head(
-        "Pricing | Technical service plans and fees | Service Profit",
+        "Pricing | Trade accounting plans and fees | Service Profit",
         "Compliance Foundations $550. Job Profit $1,650. Ready to Scale from $3,500 per business, application only. Plus GST a month. Queensland.",
         "/pricing.html",
         extra=jsonld(faq_node(PRICING_FAQ)),
@@ -622,7 +621,7 @@ def pricing():
       <div class="wrap">
         <span class="eyebrow">Pricing</span>
         <h1>Plans from $550 + GST a month</h1>
-        <p class="lead">Most technical service files are $1,650 + GST a month. A fixed monthly fee, set out in writing before anything starts.</p>
+        <p class="lead">Most trade files are $1,650 + GST a month. A fixed monthly fee, set out in writing before anything starts.</p>
         <div class="cta">
           <a class="btn btn-primary" href="/book.html" data-event="pricing-page-book">Book a 15-minute call</a>
         </div>
@@ -712,7 +711,7 @@ def why():
         <div class="meet-copy">
           <span class="eyebrow">About Service Profit</span>
           <h1>Meet Service Profit.</h1>
-          <p class="lead">Service Profit is Pink Accounting&rsquo;s line for technical service businesses: air conditioning and refrigeration, electrical and construction services, in Queensland. Pink Accounting &amp; Tax Solutions Pty Ltd, ABN 51 682 301 891, Registered Tax Agent 26284368, Brendale QLD.</p>
+          <p class="lead">Service Profit is Pink Accounting&rsquo;s line for HVAC, electrical and construction service businesses in Queensland, including construction companies, builders and head contractors. Pink Accounting &amp; Tax Solutions Pty Ltd, ABN 51 682 301 891, Registered Tax Agent 26284368, Brendale QLD.</p>
           <p>A team member takes your call; the file is held by the firm, not by one diary.</p>
           <a class="btn btn-primary" href="/book.html" data-event="why-book">Book 15 minutes</a>
 {trust_line()}
@@ -738,14 +737,14 @@ def why():
 
 def check():
     h = head(
-        "Free hours check for technical service jobs | Service Profit",
+        "Free hours check for trade jobs | Service Profit",
         "Type the last job. Hours quoted versus hours on the tools. Then book 15 minutes if you want the file held.",
         "/check.html",
     )
     body = f"""{nav()}
   <main id="main" class="page">
     <div class="wrap book-wide">
-      <span class="eyebrow">Free hours check · Pink Accounting, accountants for technical service businesses</span>
+      <span class="eyebrow">Free hours check · Pink Accounting, accountants for trades</span>
       <h1>Where did the last job leak?</h1>
       <p class="lead">Hours you quoted. Hours on the tools. The rate you billed. Sixty seconds. Then we will tell you if the call is worth it.</p>
 {trust_line()}
@@ -763,7 +762,7 @@ def check():
 def book():
     h = head(
         "Book a 15-minute call | Service Profit | Pink Accounting",
-        "Book a 15-minute call with Pink. Technical service businesses in Queensland: air conditioning and refrigeration, electrical and construction services.",
+        "Book a 15-minute call with Pink. Air con, electrical and construction services in Queensland.",
         "/book.html",
         extra=jsonld(
             {
@@ -799,7 +798,7 @@ def book():
 def contact():
     h = head(
         "Contact | Service Profit Brendale | Pink Accounting",
-        f"Talk to Pink Accounting at {ID['office']['street']}, Brendale QLD. Technical service businesses across Brisbane and Queensland. 07 3544 6386.",
+        f"Talk to Pink Accounting at {ID['office']['street']}, Brendale QLD. HVAC, electrical and construction accounting across Brisbane and Queensland. 07 3544 6386.",
         "/contact.html",
         extra=jsonld(local_business_node()),
     )
@@ -808,7 +807,7 @@ def contact():
     <div class="wrap">
       <span class="eyebrow">Contact Pink Accounting</span>
       <h1>Talk to the accountant.</h1>
-      <p class="lead">Brendale office. Technical service businesses across Brisbane and Queensland: air conditioning and refrigeration, electrical and construction services.</p>
+      <p class="lead">Brendale office. HVAC, electrical and construction service businesses across Brisbane and Queensland, including construction companies, builders and head contractors.</p>
       <div class="cta">
         <a class="btn btn-primary" href="/book.html" data-event="contact-book">Book a 15-minute call</a>
         <a class="btn btn-outline btn-call" href="tel:+61735446386">Call 07 3544 6386</a>
@@ -1003,7 +1002,7 @@ def not_found():
     <div class="wrap">
       <span class="eyebrow">Service Profit</span>
       <h1>That page is not here.</h1>
-      <p class="lead">Go back to Service Profit. Technical service businesses in Queensland: air conditioning and refrigeration, electrical and construction services.</p>
+      <p class="lead">Go back to Service Profit. HVAC, electrical and construction service businesses in Queensland.</p>
       <div class="cta"><a class="btn btn-primary" href="/index.html">Home</a></div>
     </div>
   </main>
@@ -1045,9 +1044,9 @@ LLMS_TXT = f"""# Service Profit
 
 > Accounting for air con, electrical and construction services in Queensland. A line of Pink Accounting. Registered Tax Agent 26284368.
 
-Pink Accounting & Tax Solutions Pty Ltd is the firm. Service Profit is what we do for technical service businesses. Not a separate company. Not hospitality. Hospitality sits on https://pinktax.com.au/.
+Pink Accounting & Tax Solutions Pty Ltd is the firm. Service Profit is what we do for those trades. Not a separate company. Not hospitality. Hospitality sits on https://pinktax.com.au/.
 
-Job Profit is $1,650 + GST a month for most technical service files. Compliance Foundations is $550 + GST a month. Ready to Scale is from $3,500 + GST a month, per business, application only. The letter is the quote. Book 15 minutes: https://www.serviceprofit.com.au/book.html
+Job Profit is $1,650 + GST a month for most trade files. Compliance Foundations is $550 + GST a month. Ready to Scale is from $3,500 + GST a month, per business, application only. The letter is the quote. Book 15 minutes: https://www.serviceprofit.com.au/book.html
 
 ## Offer
 
@@ -1064,13 +1063,13 @@ Job Profit is $1,650 + GST a month for most technical service files. Compliance 
 - [Electrician accountant, Brisbane](https://www.serviceprofit.com.au/electrician-accountant-brisbane/)
 - [Construction services accountant, Brisbane](https://www.serviceprofit.com.au/construction-services-accountant-brisbane/)
 
-Construction services means fit-out, maintenance and installation. Not head contracting. Not house builders.
+Construction companies, builders, head contractors, and fit-out, maintenance and installation are welcome.
 
 ## Services
 
 - [All services](https://www.serviceprofit.com.au/services/): accountant, tax agent, BAS, bookkeeping, payroll, Xero setup, advisory
-- [Tax agent for technical service businesses](https://www.serviceprofit.com.au/tax-agent-for-trades/): income tax, tax planning, FBT, TPAR
-- [BAS and GST for technical service businesses](https://www.serviceprofit.com.au/bas-and-gst-for-trades/): BAS services under the tax agent registration
+- [Tax agent for trades](https://www.serviceprofit.com.au/tax-agent-for-trades/): income tax, tax planning, FBT, TPAR
+- [BAS and GST for trades](https://www.serviceprofit.com.au/bas-and-gst-for-trades/): BAS services under the tax agent registration
 - [Bookkeeping and Xero setup](https://www.serviceprofit.com.au/bookkeeping-and-xero-for-trades/)
 - [Payroll and super](https://www.serviceprofit.com.au/payroll-for-trades/): Single Touch Payroll, Payday Super
 - [Accountant in Brendale](https://www.serviceprofit.com.au/accountant-brendale/)
@@ -1095,7 +1094,7 @@ ABN 51 682 301 891. {ID["office"]["one_line"]}. Business clients only. Queenslan
 
 PRICING_MD = """# Service Profit fees
 
-Monthly, exclusive of GST, for one trading entity unless the letter says otherwise. Same plans for technical service businesses: air conditioning and refrigeration, electrical and construction services. The letter is the quote.
+Monthly, exclusive of GST, for one trading entity unless the letter says otherwise. Same plans for air con, electrical and construction services, including construction companies, builders and head contractors. The letter is the quote.
 
 Human page: https://www.serviceprofit.com.au/pricing.html
 
@@ -1109,9 +1108,9 @@ Human page: https://www.serviceprofit.com.au/pricing.html
 ## Job Profit
 
 - Fee: $1,650 + GST / month
-- Most technical service files
+- Most trade files
 - In: billed hours against quoted hours; cash that is yours once GST, PAYG, super and wages are set aside; books and pay runs inside the plan; tax and BAS held; FBT watched for utes and phones; financial statements, the business tax return, BAS and GST, the ASIC annual review and up to two owners' individual tax returns, for one business entity, as written in the letter
-- Out: unlimited work, a standing meeting, head contracting or builder files, hospitality or retail files, catch-up of earlier periods. Queensland, one trading entity.
+- Out: unlimited work, a standing meeting, catch-up of earlier periods. Hospitality venues sit on pinktax.com.au. Queensland, one trading entity.
 
 ## Ready to Scale
 

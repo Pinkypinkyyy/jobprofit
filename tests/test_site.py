@@ -592,8 +592,10 @@ def test_the_section_45_wording_cannot_drift_between_pages():
 def test_homepage_lets_a_visitor_rule_themselves_out():
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     assert "Is this you?" in html
-    # Willingness to exclude is the trust signal. It must survive edits.
-    assert "You are a builder" in html
+    # Builders and head contractors are welcome. Hospitality still sits on the other site.
+    assert "You are a builder" not in html
+    assert "head contractors" in html
+    assert "not head contracting" not in html.lower()
     assert "pinktax.com.au" in html
     assert "Compliance Foundations at $550" in html
     assert "You run a hospitality venue" in html
@@ -714,8 +716,8 @@ def test_industry_pages_are_audience_not_products():
             "board upgrade",
         ),
         "construction-services-accountant-brisbane": (
-            "For fit-out, maintenance and installation businesses.",
-            "head contracting",
+            "For construction companies, builders and head contractors.",
+            "head contractors",
         ),
     }
     home = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -1021,7 +1023,7 @@ def test_home_h1_says_accountant_and_brendale():
     # then who it is for, then the hook.
     for word in ("accountants", "bookkeepers", "tax agents", "brendale"):
         assert word in heading, word
-    assert '<p class="hook">For technical service businesses: air conditioning and refrigeration, electrical and construction services.</p>' in home
+    assert '<p class="hook">For air con, electrical and construction businesses.</p>' in home
     assert 'class="entity"' in home
     assert "Compliance Foundations" in home
     assert "Weekly Visibility" not in home
