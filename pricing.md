@@ -31,7 +31,7 @@ Human page: https://www.serviceprofit.com.au/pricing.html
 ## Service Protection
 
 - Fee: $990 + GST / month
-- In: Books and pay for up to five staff, financial statements, the business tax return, BAS and IAS, FBT, the ASIC annual review for one business entity, and up to two owners' individual tax returns, plus a monthly read on which clients and work made money. Non-project service work.
-- Out: Project and job tracking, which stay in Job Profit. Payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start.
+- In: Books and pay for up to 5 staff, financial statements, the business tax return, BAS and IAS, FBT, the ASIC annual review for one business entity, and up to two owners' individual tax returns, plus a monthly read on which clients and work made money. Non-project service work.
+- Out: Project and job tracking, which stay in Job Profit. Payroll above 5 staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start.
 
 A booked call is not an engagement. https://www.serviceprofit.com.au/book.html

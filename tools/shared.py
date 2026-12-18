@@ -271,7 +271,7 @@ def service_profit_node():
                 {
                     "@type": "Offer",
                     "name": "Service Protection",
-                    "description": "Books and pay for up to five staff, financial statements, the business tax return, BAS and IAS, FBT, the ASIC annual review for one business entity, and up to two owners' individual tax returns, plus a monthly read on which clients and work made money. Non-project service work. Payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff.",
+                    "description": "Books and pay for up to 5 staff, financial statements, the business tax return, BAS and IAS, FBT, the ASIC annual review for one business entity, and up to two owners' individual tax returns, plus a monthly read on which clients and work made money. Non-project service work. Payroll above 5 staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff.",
                     "price": "990.00",
                     "priceCurrency": "AUD",
                     "url": f"{ORIGIN}/pricing.html#level-service",

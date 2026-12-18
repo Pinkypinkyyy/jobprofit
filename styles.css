@@ -236,6 +236,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;letter-spac
 .feat .fprice,.tier .tprice,.scope .price,.scope-card .price{font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
 .feat .fprice{font-size:2.2rem;margin:8px 0 0}
 .feat .fprice small,.tier .tprice small,.scope .price small,.scope-card .price small{font-size:14px;font-weight:650;color:var(--soft);font-family:var(--body)}
+.staff-cap{display:block;margin-top:4px;font-size:14px;font-weight:700;line-height:1.25;color:var(--accent);font-family:var(--body);white-space:normal}
 .fyear{font-size:.95rem;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
 .addon{margin-top:28px;background:#fff;border:1px dashed var(--line);padding:20px 24px;border-radius:var(--radius)}
 .addon h3{font-size:1.15rem}
