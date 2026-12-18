@@ -46,7 +46,7 @@
   var copy = {
     hvac: "Air con and refrigeration. Quoted hours versus hours on the job.",
     electrical: "Electrical. Hours on the tools versus the quote.",
-    construction: "Fit-out and maintenance. Not house builders."
+    construction: "Construction companies, builders and head contractors."
   };
   var labels = { hvac: "HVAC", electrical: "Electrical", construction: "Construction services" };
   var trades = document.querySelectorAll(".trade");
@@ -268,8 +268,10 @@
             .filter(function (k) { return k.charAt(0) !== "_" && data[k]; })
             .map(function (k) { return (labels[k] || k) + ": " + data[k]; })
             .join("\n");
+          var action = form.getAttribute("action") || "";
+          var inbox = action.split("/").filter(Boolean).pop() || "";
           window.location.href =
-            "mailto:admin@pinktax.com.au?subject=" +
+            "mailto:" + inbox + "?subject=" +
             encodeURIComponent(data._subject || "Service Profit enquiry") +
             "&body=" +
             encodeURIComponent(body);

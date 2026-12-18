@@ -193,7 +193,7 @@ def electrical():
         <p>Extra points, extra circuits, a return visit because the board was not as drawn. If the variation never becomes a line on the invoice, the hours still happened. We do not chase your customers. We keep the hours and the bills in the same picture so you can see it.</p>
         <h2>Who this page is for</h2>
         <p>Electrical contractors in Queensland, with people on the tools or about to put someone on, who quote work and could not say today which of last month's jobs made money. One trading entity unless the letter says otherwise.</p>
-        <p>Not a fit if you are a builder. We do construction services, not head contracting.</p>
+        <p>Construction companies, builders and head contractors are welcome. That work sits on the <a href="/construction-services-accountant-brisbane/">construction services</a> page.</p>
       </div>
 {same_offer()}
       <div class="faq">{faq_html}</div>
@@ -209,7 +209,7 @@ def construction():
     faqs = [
         (
             "Do you take builders?",
-            "No. Construction services here means fit-out, maintenance and installation. Not head contracting. If you are a builder, we will say so on the call and we will not take the file.",
+            "Yes. Construction companies, builders, head contractors and people who work in construction are welcome, along with fit-out, maintenance and installation. Same plans as the rest of Service Profit. The letter is the quote.",
         ),
         (
             "Is this a different plan to HVAC and electrical?",
@@ -223,11 +223,11 @@ def construction():
     extra = jsonld(service_node(
         "Construction services accountant, Brisbane and Queensland",
         f"{ORIGIN}/{slug}/",
-        "Accounting for fit-out, maintenance and installation businesses in Queensland. Not head contracting. Quoted hours, cash, tax and BAS held.",
+        "Accounting for construction companies, builders, head contractors, and fit-out, maintenance and installation businesses in Queensland. Quoted hours, cash, tax and BAS held.",
     )) + jsonld(faq_node(faqs))
     h = head(
         "Construction services accountant Brisbane | Tax and BAS",
-        "Fit-out, maintenance and installation in Queensland. Not head contracting. Quoted hours, cash, tax and BAS held. Book 15 minutes.",
+        "Construction companies, builders and head contractors in Queensland. Quoted hours, cash, tax and BAS held. Book 15 minutes.",
         f"/{slug}/",
         extra=extra,
     )
@@ -239,7 +239,7 @@ def construction():
     <div class="wrap">
       <span class="eyebrow">Construction services</span>
       <h1>Construction services accountant in Brisbane</h1>
-      <p class="hook">For fit-out, maintenance and installation businesses.</p>
+      <p class="hook">For construction companies, builders and head contractors.</p>
       <p class="lead">Quoted hours against hours on site, with materials and subcontractors in the same picture as the bank. We do the tax, BAS, books and payroll.</p>
       <div class="cta">
         <a class="btn btn-primary" href="/book.html" data-event="con-book">Book 15 minutes</a>
@@ -251,15 +251,15 @@ def construction():
       </div>
       <div class="prose">
         <h2>The job, not the building</h2>
-        <p>Fit-out, maintenance and installation run on quotes and hours, the same way air con and electrical do. Head contracting does not. Progress claims, retentions and a QBCC licence for a builder are a different file. We do not take that file.</p>
-        <p>If your work is installing, maintaining or fitting out, and you quote hours, this page is for you. If you are the builder, it is not.</p>
+        <p>Fit-out, maintenance and installation run on quotes and hours, the same way air con and electrical do. Construction companies, builders and head contractors are welcome on the same plans. Progress claims, retentions and the work on site sit in the file with the hours and the bank.</p>
+        <p>If your work is installing, maintaining or fitting out, or you run a construction company, this page is for you.</p>
         <h2>Site hours that never made the quote</h2>
         <p>Access delayed. The room was not ready. A return visit because the first measure was wrong. Six hours quoted, nine on site. If that overrun does not change the next quote, you donate the three hours again. Worked pattern, not a client result.</p>
         <h2>Materials and subcontractors</h2>
         <p>A subcontractor invoice is easy to see. Materials sitting for a job that has not billed yet are not. The bank can look full while both are waiting. We pull GST, PAYG, super and wages out of that balance so you know what is actually yours to spend.</p>
         <h2>Who this page is for</h2>
-        <p>Construction services in Queensland: fit-out, maintenance, installation. People on the tools, or about to put someone on. One trading entity unless the letter says otherwise.</p>
-        <p>Not a fit if you are a builder, or if you only want the annual return lodged. That is Compliance at $550 + GST a month.</p>
+        <p>Construction companies, builders, head contractors, and fit-out, maintenance and installation businesses in Queensland. People on the tools, in the office, or about to put someone on. One trading entity unless the letter says otherwise.</p>
+        <p>Not a fit if you only want the annual return lodged. That is Compliance at $550 + GST a month.</p>
       </div>
 {same_offer()}
       <div class="faq">{faq_html}</div>
@@ -648,7 +648,7 @@ def payroll():
         <h2>Apprentices, staff and subcontractors</h2>
         <p>An apprentice costs more than the hourly rate, and a subcontractor who works like staff can bring super and payroll obligations with them. We show the true cost in the file. Award rates and contracts come from Fair Work, not from us. The Fair Work Ombudsman's pay calculator is the place to check a rate. <a href="/can-i-afford-another-technician/">Can I afford another technician?</a></p>
         <h2>How payroll is priced</h2>
-        <p>On Service Protection, payroll for up to five staff sits inside the plan. Above that, there is a fee of $25 + GST per extra employee per month, unless you move up to the higher tier. We review that plan once you reach 10 to 15 staff. Job Profit, Weekly Visibility and Ready to Scale include payroll with no extra-employee charge.</p>""",
+        <p>On Service Protection, payroll for up to five staff sits inside the plan. Payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff. Job Profit, Weekly Visibility and Ready to Scale include payroll with no extra-employee charge.</p>""",
         [
             (
                 "Do you use Xero Payroll?",

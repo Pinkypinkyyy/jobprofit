@@ -7,7 +7,7 @@ Public site: GitHub Pages from this repository (`www.serviceprofit.com.au`).
 Entity: Pink Accounting & Tax Solutions Pty Ltd  
 ABN 51 682 301 891 · Registered Tax Agent 26284368
 
-Booking calendar is the Service Profit Bookings page (`ServiceProfit@pinktax.com.au`), not the hospitality diary. `book.html` also has a form to admin@pinktax.com.au if none of the times suit.
+Booking calendar is the Service Profit Bookings page (`ServiceProfit@pinktax.com.au`), not the hospitality diary. `contact.html` posts the enquiry form to hello@pinktax.com.au through FormSubmit. FormSubmit will not deliver to that address until the mailbox owner opens FormSubmit's confirmation email and clicks the activation link. Do not submit the form to trigger that email.
 
 Pricing lives at `pricing.html` so the plans can be linked and indexed.
 

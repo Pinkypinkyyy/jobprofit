@@ -8,6 +8,7 @@ from shared import (
     cash_chart,
     short_enquiry_form,
     hours_check,
+    WHATSAPP_INVITE,
     faq_node,
     footer,
     head,
@@ -19,7 +20,6 @@ from shared import (
     trust_line,
     local_business_node,
     nav,
-    person_node,
     service_node,
     sticky,
     webp_srcset,
@@ -245,12 +245,53 @@ def picture(stem, alt, extra="", lazy=False, sizes="(max-width:940px) 100vw, 55v
     )
 
 
+# Questions already used on this site, answered from the approved fee menu.
+# No new tax-law positions: those need a registered tax agent's check.
+HOME_FAQ = [
+    (
+        "Who is Service Profit for?",
+        "Trades: HVAC, electrical and construction, including construction companies, builders and head contractors. Queensland, one trading entity. A hospitality venue is pinktax.com.au.",
+    ),
+    (
+        "What are the plans?",
+        "Five plans, plus GST a month. Compliance is $550. Service Protection is $990. Job Profit is $1,650, which is where most trade files sit. Weekly Visibility is $1,950. Ready to Scale is from $3,500, application only.",
+    ),
+    (
+        "What is in Compliance?",
+        "Financial statements, the business tax return, BAS and IAS, and the ASIC annual review, for one business entity, from a file already in order. Owners' individual tax returns are quoted separately. It does not include the job-and-cash look, WhatsApp, catch-up, or unlimited advisory.",
+    ),
+    (
+        "What is in Job Profit?",
+        "Billed hours against quoted hours. Cash that is yours once GST, PAYG, super and wages are set aside. Books and pay runs, tax and BAS held, and FBT watched for utes and phones, for one business entity, as written in the letter.",
+    ),
+    (
+        "Are the fees plus GST?",
+        "Yes. Published fees are plus GST a month, for one business, unless the letter says otherwise.",
+    ),
+    (
+        "How do I start?",
+        "Book 15 minutes or send the enquiry form. A booked call is not an engagement. Nothing starts until you sign the letter.",
+    ),
+    (
+        "What if I am behind?",
+        "Catch-up work is quoted on its own, after we have seen the file. It is not inside the monthly plans.",
+    ),
+    (
+        "Do you do personal tax returns?",
+        "Service Profit is for businesses. If all you need is a personal return, we are not the right fit and we will say so on the call.",
+    ),
+]
+
+
 def index():
     h = head(
         "Accountants Brendale | Tax, BAS and bookkeeping for trades",
         "Accountants and registered tax agents in Brendale for air con, electrical and construction businesses. Tax, BAS, bookkeeping and payroll. Queensland.",
         "/",
-        extra=jsonld(business_node()) + jsonld(website_node()),
+        extra=jsonld(business_node(include_founder=False)) + jsonld(website_node()) + jsonld(faq_node(HOME_FAQ)),
+    )
+    home_faqs = "\n".join(
+        f"          <details><summary>{q}</summary><p>{a}</p></details>" for q, a in HOME_FAQ
     )
     body = f"""{nav("home")}
   <main id="main">
@@ -266,6 +307,7 @@ def index():
         <div class="hero-copy">
           <p class="kicker">Pink Accounting. Brendale.</p>
           <h1>Accountants, bookkeepers and tax agents in Brendale</h1>
+          <p class="entity">Pink Accounting is a registered tax agent, number 26284368, in Brendale. Service Profit is for trades: HVAC, electrical and construction, including construction companies, builders and head contractors, in Brisbane and South East Queensland. The plans are Compliance at $550, Service Protection at $990, Job Profit at $1,650, Weekly Visibility at $1,950, and Ready to Scale from $3,500, plus GST a month.</p>
           <p class="hook">For air con, electrical and construction businesses.</p>
           <p class="lead">You quoted 6 hours. You did 9. Every Monday we show you which jobs paid, then do the tax, BAS, books and payroll.</p>
           <div class="cta">
@@ -301,7 +343,7 @@ def index():
             <span class="eyebrow">A fit</span>
             <h3>Yes, if</h3>
             <ul class="ticks">
-              <li><a href="/air-conditioning-accountant-brisbane/">Air con and refrigeration</a>, <a href="/electrician-accountant-brisbane/">electrical</a>, or <a href="/construction-services-accountant-brisbane/">construction services</a> meaning fit-out, maintenance and installation</li>
+              <li><a href="/air-conditioning-accountant-brisbane/">Air con and refrigeration</a>, <a href="/electrician-accountant-brisbane/">electrical</a>, or <a href="/construction-services-accountant-brisbane/">construction</a>: construction companies, builders, head contractors, fit-out, maintenance and installation</li>
               <li>Queensland, and one trading entity</li>
               <li>You have people on the tools, staff or subcontractors, or you are about to put someone on</li>
               <li>You quote work and you could not say, today, which of last month's jobs actually made money</li>
@@ -311,8 +353,7 @@ def index():
             <span class="eyebrow">Not a fit</span>
             <h3>No, if</h3>
             <ul class="ticks is-no">
-              <li>You are a builder. We do construction services, not head contracting</li>
-              <li>You are hospitality or retail. Same firm, different site: <a href="https://www.pinktax.com.au" rel="noopener">pinktax.com.au</a></li>
+              <li>You run a hospitality venue. That is <a href="https://pinktax.com.au/">pinktax.com.au</a>.</li>
               <li>You only want the annual return lodged. That is Compliance at $550 + GST a month and we will say so on the call</li>
               <li>You want a monthly meeting and unlimited work for one fee. That is not what this is</li>
             </ul>
@@ -390,17 +431,22 @@ def index():
           <a class="tier" href="/pricing.html#level-weekly">
             <div class="tname">Weekly Visibility</div>
             <div class="tprice">$1,950<small> + GST/mo</small></div>
-            <p>Job Profit, plus a snapshot while the job is still on site. You see billed time before the job is closed.</p>
+            <p>Includes Job Profit. Snapshot while the job is still on site.</p>
           </a>
           <a class="tier" href="/pricing.html#level-scale">
             <div class="tname">Ready to Scale</div>
             <div class="tprice">$3,500<small> + GST/mo, from</small></div>
-            <p>Plus a written forecast: hire, draw, hold. Application only. Not a guaranteed result.</p>
+            <p>Includes Weekly Visibility. Written forecast: hire, draw, hold. Application only. Not a guaranteed result.</p>
           </a>
           <a class="tier" href="/pricing.html#level-compliance">
             <div class="tname">Compliance</div>
             <div class="tprice">$550<small> + GST/mo</small></div>
             <p>Financial statements, the business tax return, BAS and IAS, and the ASIC annual review, for one business entity, from a file that is already in order. Owners' individual tax returns are quoted separately.</p>
+          </a>
+          <a class="tier" href="/pricing.html#level-service">
+            <div class="tname">Service Protection</div>
+            <div class="tprice">$990<small> + GST/mo</small></div>
+            <p>Books and pay for up to five staff, plus a monthly read on which clients and work made money. Non-project service work.</p>
           </a>
         </div>
         <p class="pricing-more"><a href="/pricing.html">Full plans, what is in, what is out, and the FAQ</a></p>
@@ -441,7 +487,7 @@ def index():
         <div>
           <span class="eyebrow">Pink Accounting</span>
           <h2>The firm behind Service Profit.</h2>
-          <p>Service Profit is Pink Accounting&rsquo;s line for HVAC, electrical and construction service businesses. Pink Accounting &amp; Tax Solutions Pty Ltd, ABN 51 682 301 891, Registered Tax Agent 26284368. Brendale, Queensland. The file is held by the firm, not by one diary.</p>
+          <p>Service Profit is Pink Accounting&rsquo;s line for HVAC, electrical and construction service businesses, including construction companies, builders and head contractors. Pink Accounting &amp; Tax Solutions Pty Ltd, ABN 51 682 301 891, Registered Tax Agent 26284368. Brendale, Queensland. The file is held by the firm, not by one diary.</p>
           <p>You call because the quotes and the bank no longer match, and you do not have time to sit in Xero. We take the file. You stay on the jobs.</p>
           <p>Check 26284368 on the <a href="https://www.tpb.gov.au/public-register" rel="noopener">TPB public register</a>. What else we must tell you is on <a href="/disclosure">our disclosures page</a>.</p>
           <div class="creds"><a href="/why.html">Read more about Service Profit</a></div>
@@ -456,6 +502,18 @@ def index():
         <p>If it is a fit, you get a letter and a monthly fee. If it is not, you have not signed anything. Brendale, Queensland.</p>
         <a class="btn btn-white" href="/book.html" data-event="final-book">Book 15 minutes</a>
         <div class="micro">Registered Tax Agent 26284368 · Business clients only · Queensland · <a href="/rights.html">Your rights</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></div>
+      </div>
+    </section>
+
+    <section class="band" id="faq">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Questions</span>
+          <h2>What owners ask before they book.</h2>
+        </div>
+        <div class="faq">
+{home_faqs}
+        </div>
       </div>
     </section>
   </main>
@@ -557,7 +615,7 @@ def system():
 def pricing():
     h = head(
         "Pricing | Trade accounting plans and fees | Service Profit",
-        "Job Profit $1,650 + GST a month. Weekly Visibility $1,950. Ready to Scale from $3,500. Compliance $550. What is in, what is out, and the FAQ. Queensland.",
+        "Job Profit $1,650 + GST a month. Weekly Visibility $1,950. Ready to Scale from $3,500. Compliance $550. Service Protection $990. Queensland.",
         "/pricing.html",
         extra=jsonld(faq_node(PRICING_FAQ)),
     )
@@ -633,11 +691,11 @@ def pricing():
         </div>
         <p class="table-hint">Swipe sideways for every column.</p>
         <div class="scope-cards">
-          <article class="scope-card" id="card-job"><h2>Job Profit</h2><div class="price">$1,650 + GST / month</div><p><b>In:</b> billed hours vs quoted hours, books and pay handled, cash that is yours, FBT watched, financial statements, the business tax return, BAS and GST, the ASIC annual review for one business entity, and up to two owners' individual tax returns.</p><p><b>Out:</b> a monthly meeting, a published savings figure. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start.</p></article>
-          <article class="scope-card"><h2>Weekly Visibility</h2><div class="price">$1,950 + GST / month</div><p><b>In:</b> Job Profit, plus a snapshot while the job is still on site.</p><p><b>Out:</b> open-ended project work unless scoped.</p></article>
-          <article class="scope-card"><h2>Ready to Scale</h2><div class="price">from $3,500 + GST / month</div><p><b>In:</b> Weekly Visibility, plus a written forecast: hire, draw, hold. Application only.</p><p><b>Out:</b> a guaranteed result. Unlimited work.</p></article>
-          <article class="scope-card" id="card-compliance"><h2>Compliance</h2><div class="price">$550 + GST / month</div><p><b>In:</b> financial statements, the business tax return, BAS and IAS, and the ASIC annual review, for one business entity, from a file already in order. Owners' individual tax returns are quoted separately.</p><p><b>Out:</b> job-and-cash look, WhatsApp, catch-up, unlimited advisory. Need bookkeeping too? Move to Service Protection or Margin Protection at $990.</p></article>
-          <article class="scope-card" id="card-service"><h2>Service Protection</h2><div class="price">$990 + GST / month</div><p><b>In:</b> books and pay for up to five staff, financial statements, the business tax return, BAS and IAS, FBT, the ASIC annual review for one business entity, and up to two owners' individual tax returns, plus a monthly read on which clients and work made money.</p><p><b>Out:</b> project and job tracking, which stay in Job Profit. Payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start.</p></article>
+          <article class="scope-card" id="card-job"><h2>Job Profit</h2><div class="price">$1,650 + GST / month</div><p><b>In:</b> billed hours vs quoted hours, books and pay handled, cash that is yours, FBT watched, financial statements, the business tax return, BAS and GST, the ASIC annual review for one business entity, and up to two owners' individual tax returns. Books and pay, including payroll, with no extra-employee charge.</p><p><b>Out:</b> a monthly meeting, a published savings figure. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start.</p></article>
+          <article class="scope-card"><h2>Weekly Visibility</h2><div class="price">$1,950 + GST / month</div><p><b>In:</b> Includes Job Profit. Snapshot while the job is still on site.</p><p><b>Out:</b> open-ended project work unless scoped.</p></article>
+          <article class="scope-card"><h2>Ready to Scale</h2><div class="price">from $3,500 + GST / month</div><p><b>In:</b> Includes Weekly Visibility. Written forecast: hire, draw, hold. Application only.</p><p><b>Out:</b> a guaranteed result. Unlimited work.</p></article>
+          <article class="scope-card" id="card-compliance"><h2>Compliance</h2><div class="price">$550 + GST / month</div><p><b>In:</b> financial statements, the business tax return, BAS and IAS, and the ASIC annual review, for one business entity, from a file already in order. Owners' individual tax returns are quoted separately. We are the registered tax agent.</p><p><b>Out:</b> job-and-cash look, WhatsApp, catch-up, unlimited advisory. Need bookkeeping too? Move to Service Protection or Margin Protection at $990.</p></article>
+          <article class="scope-card" id="card-service"><h2>Service Protection</h2><div class="price">$990 + GST / month</div><p><b>In:</b> books and pay for up to five staff, financial statements, the business tax return, BAS and IAS, FBT, the ASIC annual review for one business entity, and up to two owners' individual tax returns, plus a monthly read on which clients and work made money. Non-project service work.</p><p><b>Out:</b> project and job tracking, which stay in Job Profit. Payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start.</p></article>
         </div>
         <div class="addon" id="level-bookkeeping">
           <h2>Need bookkeeping too?</h2>
@@ -663,10 +721,9 @@ def pricing():
 
 def why():
     h = head(
-        "Meet Huong Bui, registered tax agent | Service Profit",
-        "Huong Bui, Master of Professional Accounting (Griffith), Registered Tax Agent 26284368. More than ten years in the books. Income tax, FBT, financial statements, BAS.",
+        "About Service Profit | Service Profit",
+        "Service Profit is Pink Accounting’s line for HVAC, electrical and construction service businesses in Queensland. Pink Accounting & Tax Solutions Pty Ltd, ABN 51 682 301 891, Registered Tax Agent 26284368, Brendale QLD.",
         "/why.html",
-        extra=jsonld(person_node()),
     )
     body = f"""{nav("why")}
   <main id="main">
@@ -675,7 +732,7 @@ def why():
         <div class="meet-copy">
           <span class="eyebrow">About Service Profit</span>
           <h1>Meet Service Profit.</h1>
-          <p class="lead">Service Profit is Pink Accounting&rsquo;s line for HVAC, electrical and construction service businesses in Queensland. Pink Accounting &amp; Tax Solutions Pty Ltd, ABN 51 682 301 891, Registered Tax Agent 26284368, Brendale QLD.</p>
+          <p class="lead">Service Profit is Pink Accounting&rsquo;s line for HVAC, electrical and construction service businesses in Queensland, including construction companies, builders and head contractors. Pink Accounting &amp; Tax Solutions Pty Ltd, ABN 51 682 301 891, Registered Tax Agent 26284368, Brendale QLD.</p>
           <p>A team member takes your call; the file is held by the firm, not by one diary.</p>
           <a class="btn btn-primary" href="/book.html" data-event="why-book">Book 15 minutes</a>
 {trust_line()}
@@ -745,6 +802,7 @@ def book():
       <h1>Book a 15‑minute call</h1>
       <p class="lead">Talk to an accountant and registered tax agent. Pick a time, then answer a few quick questions about the business. That is all we need before the call.</p>
       <section class="pick-time" id="pick-time">
+        <p class="form-note">We use your details to answer this enquiry. We use AI and automated tools in handling enquiries. See our <a href="/privacy.html">Privacy page</a>.</p>
         <div class="cta">
           <a class="btn btn-primary" href="{BOOKING_URL}" rel="noopener" data-event="book-calendar">Open full-screen booking</a>
           <a class="btn btn-outline btn-call" href="tel:{ID["office"]["phone_e164"]}" data-event="book-call">Or call {ID["office"]["phone_display"]}</a>
@@ -770,7 +828,7 @@ def contact():
     <div class="wrap">
       <span class="eyebrow">Contact Pink Accounting</span>
       <h1>Talk to the accountant.</h1>
-      <p class="lead">Brendale office. HVAC, electrical and construction service businesses across Brisbane and Queensland.</p>
+      <p class="lead">Brendale office. HVAC, electrical and construction service businesses across Brisbane and Queensland, including construction companies, builders and head contractors.</p>
       <div class="cta">
         <a class="btn btn-primary" href="/book.html" data-event="contact-book">Book a 15-minute call</a>
         <a class="btn btn-outline btn-call" href="tel:+61735446386">Call 07 3544 6386</a>
@@ -781,6 +839,7 @@ def contact():
         <section class="card"><span class="eyebrow">Email</span><h2><a href="mailto:{ID["office"]["email"]}">{ID["office"]["email"]}</a></h2><p>The firm mailbox. A person reads it.</p></section>
         <section class="card"><span class="eyebrow">Visit</span><h2>Brendale QLD 4500</h2><p>{ID["office"]["street"]}. Moreton Bay, north of Brisbane. Service Profit is Queensland. Hospitality clients of the same firm sit on pinktax.com.au.</p></section>
       </div>
+      <p>{WHATSAPP_INVITE}</p>
       <div class="sec-head">
         <span class="eyebrow">Or write to us</span>
         <h2>Send a short message instead.</h2>
@@ -807,7 +866,7 @@ def privacy():
       <div class="prose">
         <p>Pink Accounting &amp; Tax Solutions Pty Ltd (ABN 51 682 301 891) handles personal information under the Privacy Act 1988. Service Profit is a service of this firm. This page applies to the whole practice. Last reviewed 19 October 2026.</p>
         <h2>What we collect</h2>
-        <p>Name, contact details, business details, and the financial and tax information needed to provide accounting and tax services. If you send the enquiry form, book a call or email us, we keep that correspondence. Microsoft Bookings also holds the appointment details you enter there, when that calendar is open.</p>
+        <p>Name, contact details, business details, and the financial and tax information needed to provide accounting and tax services. If you send the enquiry form, book a call or email us, we keep that correspondence. The booking calendar is GoHighLevel. It holds the appointment details you enter there.</p>
         <h2>AI and automated systems</h2>
         <p>Pink Accounting uses AI and automated systems for parts of our processing, including follow-ups and correspondence, administration, data collection, and some steps in onboarding. Information you provide may be handled by these systems. They support our team; they do not replace professional judgement. Our team oversees the work, and you can ask to deal with a person at any time.</p>
         <h2>Why we collect it</h2>
@@ -916,7 +975,7 @@ def terms():
         <h2>Who we are</h2>
         <p>Pink Accounting &amp; Tax Solutions Pty Ltd, ABN 51 682 301 891, Registered Tax Agent 26284368. Service Profit is a Queensland service line of that firm.</p>
         <h2>The call</h2>
-        <p>A booked call is a conversation to see whether there is a fit. It is not tax advice, not an engagement, and not a quote until the letter is issued. The enquiry form on this site emails {ID["office"]["email"]}. Booking software is Microsoft Bookings when that calendar is open. Confirmation then goes to you and to {ID["office"]["email"]}.</p>
+        <p>A booked call is a conversation to see whether there is a fit. It is not tax advice, not an engagement, and not a quote until the letter is issued. The enquiry form on this site emails {ID["office"]["email"]}. The booking calendar is GoHighLevel. Confirmation then goes to you and to {ID["office"]["email"]}.</p>
         <h2>Fees on this site</h2>
         <p>Published fees are monthly, exclusive of GST, for one trading entity unless the letter says otherwise. Starting prices can rise with volume, payroll, extra entities or catch-up. The letter is the quote.</p>
         <h2>No unlimited work</h2>
@@ -1009,7 +1068,7 @@ LLMS_TXT = f"""# Service Profit
 
 Pink Accounting & Tax Solutions Pty Ltd is the firm. Service Profit is what we do for those trades. Not a separate company. Not hospitality. Hospitality sits on https://pinktax.com.au/.
 
-Job Profit is $1,650 + GST a month for most files. Service Protection is $990 + GST a month for non-project service work. The letter is the quote. Book 15 minutes: https://www.serviceprofit.com.au/book.html
+Job Profit is $1,650 + GST a month for most trade files, with payroll and no extra-employee charge. Weekly Visibility is $1,950 + GST a month. Ready to Scale is from $3,500 + GST a month and includes Weekly Visibility. Compliance is $550 + GST a month. Service Protection is $990 + GST a month. The letter is the quote. Book 15 minutes: https://www.serviceprofit.com.au/book.html
 
 ## Offer
 
@@ -1026,7 +1085,7 @@ Job Profit is $1,650 + GST a month for most files. Service Protection is $990 + 
 - [Electrician accountant, Brisbane](https://www.serviceprofit.com.au/electrician-accountant-brisbane/)
 - [Construction services accountant, Brisbane](https://www.serviceprofit.com.au/construction-services-accountant-brisbane/)
 
-Construction services means fit-out, maintenance and installation. Not head contracting. Not house builders.
+Construction companies, builders, head contractors, and fit-out, maintenance and installation are welcome.
 
 ## Services
 
@@ -1057,43 +1116,39 @@ ABN 51 682 301 891. {ID["office"]["one_line"]}. Business clients only. Queenslan
 
 PRICING_MD = """# Service Profit fees
 
-Monthly, exclusive of GST, for one trading entity unless the letter says otherwise. Same plans for air con, electrical and construction services. The letter is the quote.
+Monthly, exclusive of GST, for one trading entity unless the letter says otherwise. Same plans for air con, electrical and construction services, including construction companies, builders and head contractors. The letter is the quote.
 
 Human page: https://www.serviceprofit.com.au/pricing.html
 
 ## Job Profit
 
 - Fee: $1,650 + GST / month
-- Most files
-- In: bookkeeping and data entry handled; pay runs and payroll, with no extra-employee charge; billed hours vs quoted hours each week; cash that is yours vs GST, PAYG, super, wages; FBT watched in the file; financial statements, the business tax return, BAS and GST, the ASIC annual review for one business entity, and up to two owners' individual tax returns
-- Out: a monthly meeting, unlimited work (ask anything; bigger jobs are quoted first), a published savings figure. ATO audits, reviews and amendments are quoted as needed. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start.
-
-## Service Protection
-
-- Fee: $990 + GST / month
-- Non-project service work
-- In: bookkeeping and data entry handled; pay runs and payroll for up to five staff; monthly read on which clients and work made money; financial statements, the business tax return, BAS and IAS, FBT, the ASIC annual review for one business entity, and up to two owners' individual tax returns
-- Out: project and job tracking, which stay in Job Profit. Payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start.
+- In: Billed hours vs quoted hours. Cash that is yours vs GST, PAYG, super, wages. FBT watched in the file. Books and pay, including payroll, with no extra-employee charge. Financial statements, the business tax return, BAS and GST, the ASIC annual review for one business entity, and up to two owners' individual tax returns.
+- Out: A monthly meeting. Unlimited work: ask anything, bigger jobs are quoted first. A published savings figure. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start.
 
 ## Weekly Visibility
 
 - Fee: $1,950 + GST / month
-- In: Job Profit, plus a snapshot while the job is still on site
-- Out: open-ended project work unless scoped
+- In: Includes Job Profit. Snapshot while the job is still on site.
+- Out: Open-ended project work unless scoped.
 
 ## Ready to Scale
 
 - Fee: from $3,500 + GST / month
-- In: Weekly Visibility, plus a written forecast: hire, draw, hold. Application only
-- Out: a guaranteed result. Unlimited work
+- In: Includes Weekly Visibility. Written forecast: hire, draw, hold. Application only.
+- Out: A guaranteed result. Unlimited work.
 
 ## Compliance
 
 - Fee: $550 + GST / month
-- In: financial statements, the business tax return, BAS and IAS, and the ASIC annual review, for one business entity, from a file already in order. Owners' individual tax returns are quoted separately.
-- Out: job-and-cash look, WhatsApp, catch-up, unlimited advisory. Need bookkeeping too? Move to Service Protection or Margin Protection at $990.
+- In: Financial statements, the business tax return, BAS and IAS, and the ASIC annual review, for one business entity, from a file already in order. Owners' individual tax returns are quoted separately. We are the registered tax agent.
+- Out: Owners' individual tax returns are quoted separately. Job-and-cash look. WhatsApp. Catch-up. Unlimited advisory. Need bookkeeping too? Move to Service Protection or Margin Protection at $990.
 
-Need bookkeeping too? Move to Service Protection or Margin Protection at $990. Inside Job Profit and Service Protection, books and pay are already handled.
+## Service Protection
+
+- Fee: $990 + GST / month
+- In: Books and pay for up to five staff, financial statements, the business tax return, BAS and IAS, FBT, the ASIC annual review for one business entity, and up to two owners' individual tax returns, plus a monthly read on which clients and work made money. Non-project service work.
+- Out: Project and job tracking, which stay in Job Profit. Payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start.
 
 A booked call is not an engagement. https://www.serviceprofit.com.au/book.html
 """
@@ -1108,6 +1163,10 @@ def main():
     write("check.html", check())
     write("contact.html", contact())
     write("privacy.html", privacy())
+    (ROOT / "privacy").mkdir(exist_ok=True)
+    # GitHub Pages has no 301. /privacy/ was a 404; this folder page sends
+    # people to the real privacy document, which carries the AI section.
+    write("privacy/index.html", redirect_to("Privacy", "/privacy.html", "Privacy"))
     write("rights.html", rights())
     write("terms.html", terms())
     write("hvac.html", redirect_to("HVAC", "/air-conditioning-accountant-brisbane/", "air con accountant"))

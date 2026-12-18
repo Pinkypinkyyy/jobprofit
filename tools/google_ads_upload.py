@@ -38,15 +38,15 @@ GROUPS = {
         url=f"{SITE}/construction-services-accountant-brisbane/", p1="Construction", p2="Queensland",
         phrase=["construction services accountant", "fit out accountant", "shopfitting accountant",
                 "maintenance contractor accountant", "construction services bookkeeping",
-                "fitout bookkeeping"],
+                "fitout bookkeeping", "construction company accountant", "builder accountant",
+                "head contractor accountant", "accountant for builders"],
         exact=["construction services accountant", "fit out accountant brisbane"],
-        neg=["residential builder", "volume builder"],
-        h=["Construction services books", "The job, not the building", "Fit-out accounting, QLD",
+        h=["Construction services books", "Builders are welcome", "Fit-out accounting, QLD",
            "Tax agent in Brendale", "Pink Accounting for trades", "Labour and materials",
            "Stay on the jobs", "Book a 15-minute call", "Service Profit",
-           "Not house builders", "BAS and cash in the file", "From Brendale, Queensland",
+           "Head contractors welcome", "BAS and cash in the file", "From Brendale, Queensland",
            "Change the next quote", "Income tax and FBT lodged", "Job Profit $1,650 + GST/mo"],
-        d=["Fit-out, maintenance and installation. Not house builders. Tax and BAS from Brendale.",
+        d=["Construction companies, builders and head contractors. Tax and BAS from Brendale.",
            "Read labour, subcontractors and materials while you can still change the next quote.",
            "Pink Accounting. Registered Tax Agent 26284368. Queensland construction services.",
            "Job Profit is $1,650 + GST a month. Book a 15-minute call."]),
@@ -68,8 +68,7 @@ GROUPS = {
 
 CAMPAIGN_NEG = ["hospitality", "restaurant", "cafe", "venue", "margin check", "cheap", "free", "diy",
                 "template", "course", "jobs", "careers", "vacancy", "salary", "hiring",
-                "individual tax return", "mygov", "ato login", "house builder", "home builder",
-                "commercial builder", "chartered accountant"]
+                "individual tax return", "mygov", "ato login", "chartered accountant"]
 
 # Limits: headline 30, description 90, path 15. Fail closed on any breach or duplicate.
 errs = []
