@@ -258,11 +258,15 @@ HOME_FAQ = [
     ),
     (
         "What is in Compliance?",
-        "Financial statements, the business tax return, BAS and IAS, and the ASIC annual review, for one business entity, from a file already in order. Owners' individual tax returns are quoted separately. It does not include the job-and-cash look, WhatsApp, catch-up, or unlimited advisory.",
+        "Financial statements, the business tax return, BAS and IAS, and the ASIC annual review, for one business entity, from a file already in order. Owners' individual tax returns are quoted separately. It does not include the job-and-cash look, WhatsApp, catch-up, or unlimited advisory. Need bookkeeping too? Move to Service Protection or Margin Protection at $990.",
     ),
     (
         "What is in Job Profit?",
-        "Billed hours against quoted hours. Cash that is yours once GST, PAYG, super and wages are set aside. Books and pay runs, tax and BAS held, and FBT watched for utes and phones, for one business entity, as written in the letter.",
+        "Billed hours against quoted hours. Cash that is yours once GST, PAYG, super and wages are set aside. Books and pay, including payroll, with no extra-employee charge. Tax and BAS held, and FBT watched in the file, for one business entity, as written in the letter.",
+    ),
+    (
+        "What is in Service Protection?",
+        "Books and pay for up to five staff, financial statements, the business tax return, BAS and IAS, and the ASIC annual review. Non-project service work. Payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier.",
     ),
     (
         "Are the fees plus GST?",
@@ -416,37 +420,37 @@ def index():
             <h3>Job Profit</h3>
             <div class="fprice">$1,650<small> + GST / month</small></div>
 
-            <p class="fdesc">Billed hours versus quoted hours. Books and pay handled. How much of the bank is actually yours. Tax and BAS held. If you only need the return, that is Compliance at $550 + GST a month.</p>
+            <p class="fdesc">Billed hours versus quoted hours. Books and pay, including payroll, with no extra-employee charge. How much of the bank is actually yours. Tax and BAS held.</p>
             <div class="fcta"><a class="btn btn-primary" href="/book.html" data-event="pricing-book">Book a 15-minute call</a></div>
-            <div class="fnote">Books and pay runs sit inside the plan. If the file is in order each month and you only need the returns, that is Compliance at $550 + GST a month.</div>
+            <div class="fnote">If the file is in order each month and you only need the returns, that is Compliance at $550 + GST a month.</div>
           </div>
           <ul>
-            <li><b>Billed time</b> quoted hours versus hours on the tools, each week. If a job ran long, the next quote should not repeat it</li>
-            <li><b>Cash that is yours</b> unfinished work, GST, PAYG, super and wages pulled apart so you know what you can spend</li>
-            <li><b>Utes, phones, FBT</b> watched in the file. Not left as a June surprise</li>
-            <li><b>Financial statements, the business tax return, BAS and GST, the ASIC annual review, and up to two owners' individual tax returns</b> for one business entity, as written in the letter</li>
+            <li><b>Billed time:</b> quoted hours versus hours on the tools, each week. If a job ran long, the next quote should not repeat it.</li>
+            <li><b>Cash that is yours:</b> unfinished work, GST, PAYG, super and wages pulled apart so you know what you can spend.</li>
+            <li><b>Utes, phones, FBT:</b> watched in the file. Not left as a June surprise.</li>
+            <li><b>Financial statements:</b> the business tax return, BAS and GST, the ASIC annual review, and up to two owners' individual tax returns, for one business entity, as written in the letter.</li>
           </ul>
         </div>
         <div class="tiers">
           <a class="tier" href="/pricing.html#level-weekly">
             <div class="tname">Weekly Visibility</div>
-            <div class="tprice">$1,950<small> + GST/mo</small></div>
+            <div class="tprice">$1,950<small> + GST / month</small></div>
             <p>Includes Job Profit. Snapshot while the job is still on site.</p>
           </a>
           <a class="tier" href="/pricing.html#level-scale">
             <div class="tname">Ready to Scale</div>
-            <div class="tprice">$3,500<small> + GST/mo, from</small></div>
+            <div class="tprice">$3,500<small> + GST / month, from</small></div>
             <p>Includes Weekly Visibility. Written forecast: hire, draw, hold. Application only. Not a guaranteed result.</p>
           </a>
           <a class="tier" href="/pricing.html#level-compliance">
             <div class="tname">Compliance</div>
-            <div class="tprice">$550<small> + GST/mo</small></div>
-            <p>Financial statements, the business tax return, BAS and IAS, and the ASIC annual review, for one business entity, from a file that is already in order. Owners' individual tax returns are quoted separately.</p>
+            <div class="tprice">$550<small> + GST / month</small></div>
+            <p>Financial statements, the business tax return, BAS and IAS, and the ASIC annual review, for one business entity, from a file already in order. Owners' individual tax returns are quoted separately.</p>
           </a>
           <a class="tier" href="/pricing.html#level-service">
             <div class="tname">Service Protection</div>
-            <div class="tprice">$990<small> + GST/mo</small></div>
-            <p>Books and pay for up to five staff, plus a monthly read on which clients and work made money. Non-project service work.</p>
+            <div class="tprice">$990<small> + GST / month</small></div>
+            <p>Books and pay for up to five staff, financial statements, the business tax return, BAS and IAS, and the ASIC annual review. Non-project service work. Payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier.</p>
           </a>
         </div>
         <p class="pricing-more"><a href="/pricing.html">Full plans, what is in, what is out, and the FAQ</a></p>
@@ -1068,7 +1072,7 @@ LLMS_TXT = f"""# Service Profit
 
 Pink Accounting & Tax Solutions Pty Ltd is the firm. Service Profit is what we do for those trades. Not a separate company. Not hospitality. Hospitality sits on https://pinktax.com.au/.
 
-Job Profit is $1,650 + GST a month for most trade files, with payroll and no extra-employee charge. Weekly Visibility is $1,950 + GST a month. Ready to Scale is from $3,500 + GST a month and includes Weekly Visibility. Compliance is $550 + GST a month. Service Protection is $990 + GST a month. The letter is the quote. Book 15 minutes: https://www.serviceprofit.com.au/book.html
+Job Profit is $1,650 + GST a month for most trade files. Books and pay, including payroll, with no extra-employee charge. Weekly Visibility is $1,950 + GST a month. Ready to Scale is from $3,500 + GST a month and includes Weekly Visibility. Compliance is $550 + GST a month. Need bookkeeping too? Move to Service Protection or Margin Protection at $990. Service Protection is $990 + GST a month. Payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier. The letter is the quote. Book 15 minutes: https://www.serviceprofit.com.au/book.html
 
 ## Offer
 
