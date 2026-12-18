@@ -246,7 +246,7 @@ def service_profit_node():
                 {
                     "@type": "Offer",
                     "name": "Weekly Visibility",
-                    "description": "Includes Job Profit. Snapshot while the job is still on site.",
+                    "description": "Includes Job Profit. Snapshot while the job is still on site. No extra-employee charge.",
                     "price": "1950.00",
                     "priceCurrency": "AUD",
                     "url": f"{ORIGIN}/pricing.html#level-weekly",
@@ -254,7 +254,7 @@ def service_profit_node():
                 {
                     "@type": "Offer",
                     "name": "Ready to Scale",
-                    "description": "Includes Weekly Visibility. Written forecast: hire, draw, hold. Application only. Not a guaranteed result.",
+                    "description": "Includes Weekly Visibility. Written forecast: hire, draw, hold. Application only. No extra-employee charge.",
                     "price": "3500.00",
                     "priceCurrency": "AUD",
                     "url": f"{ORIGIN}/pricing.html#level-scale",
@@ -270,7 +270,7 @@ def service_profit_node():
                 {
                     "@type": "Offer",
                     "name": "Service Protection",
-                    "description": "Books and pay for up to five staff, financial statements, the business tax return, BAS and IAS, and the ASIC annual review. Non-project service work. Payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier.",
+                    "description": "Books and pay for up to five staff, financial statements, the business tax return, BAS and IAS, FBT, the ASIC annual review for one business entity, and up to two owners' individual tax returns, plus a monthly read on which clients and work made money. Non-project service work. Payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff.",
                     "price": "990.00",
                     "priceCurrency": "AUD",
                     "url": f"{ORIGIN}/pricing.html#level-service",

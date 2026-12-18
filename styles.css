@@ -28,8 +28,9 @@
   --shadow-deep:0 2px 4px rgba(14,14,18,.06), 0 28px 60px -28px rgba(14,14,18,.5);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-/* The bar is position:fixed. Without this, #pricing and #job-profit slide under it. */
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 18px)}
+/* Fixed menu is 82px on desktop and 60px under 640px. Anchors land below it.
+   scroll-padding-bottom clears the desktop booking bar (about 84px plus a gap). */
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 18px);scroll-padding-bottom:120px}
 body{
   font-family:var(--body);
   color:var(--ink);
@@ -309,6 +310,13 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;letter-spac
 .scope .price{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:650}
 .scope .pop td{background:var(--paper-2)}
 .scope-cards{display:none;margin-top:28px}
+/* Desktop keeps the table. A #level-* link still has to reveal the card that
+   carries that id, because the table row is display:none on a phone. */
+@media(min-width:641px){
+  .scope-cards:has(:target){display:block}
+  .scope-cards:has(:target) .scope-card{display:none}
+  .scope-cards:has(:target) .scope-card:target{display:block}
+}
 .scope-card{background:#fff;border:1px solid var(--line);padding:20px;margin-bottom:12px;border-radius:var(--radius)}
 .scope-card h3{font-size:1.15rem}
 .scope-card .price{font-weight:650;margin:8px 0}
@@ -380,6 +388,10 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;letter-spac
   box-shadow:var(--shadow-deep);
 }
 .sticky-book.show{display:flex}
+@media(min-width:941px){
+  /* Room to scroll every call-to-action fully above the fixed booking bar. */
+  body{padding-bottom:120px}
+}
 .sticky-book span{font-size:.88rem;font-weight:650}
 .sticky-book .btn{padding:12px 18px;min-height:42px}
 .funnel a.card{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease}
