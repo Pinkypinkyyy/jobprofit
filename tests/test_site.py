@@ -63,12 +63,12 @@ def test_book_uses_call_with_pinky_calendar():
 
 def test_pricing_page_exists():
     text = (ROOT / "pricing.html").read_text(encoding="utf-8")
-    for plan in ("Job Profit", "Ready to Scale", "Compliance Foundations"):
+    for plan in ("Job Profit", "Weekly Visibility", "Ready to Scale", "Compliance", "Service Protection"):
         assert plan in text
-    assert "Weekly Visibility" not in text
-    assert "1,950" not in text
-    assert "Service Protection" not in text
-    assert "$990" not in text
+    assert "1,950" in text
+    assert "$990" in text
+    assert "no extra-employee charge" in text
+    assert "Includes Weekly Visibility" in text
     assert "What is in Job Profit?" in text
     assert "FAQPage" in text
     nav_home = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -597,7 +597,8 @@ def test_homepage_lets_a_visitor_rule_themselves_out():
     assert "head contractors" in html
     assert "not head contracting" not in html.lower()
     assert "pinktax.com.au" in html
-    assert "Compliance Foundations at $550" in html
+    assert "Compliance at $550" in html
+    assert "Compliance Foundations" not in html
     assert "You run a hospitality venue" in html
 
 
@@ -1025,9 +1026,9 @@ def test_home_h1_says_accountant_and_brendale():
         assert word in heading, word
     assert '<p class="hook">For air con, electrical and construction businesses.</p>' in home
     assert 'class="entity"' in home
-    assert "Compliance Foundations" in home
-    assert "Weekly Visibility" not in home
-    assert "1,950" not in home
+    assert "Compliance at $550" in home
+    assert "Weekly Visibility" in home
+    assert "1,950" in home
     assert "You quoted 6 hours. You did 9." in home
     assert 'class="trust-line"' in home and 'class="call-icon"' in home
 
@@ -1249,22 +1250,20 @@ def test_faq_jsonld_only_covers_questions_on_the_page():
                 assert q["name"] in visible, f"{p}: FAQ not on the page: {q['name']}"
 
 
-def test_dropped_fees_are_gone_from_the_pages_that_showed_them():
+def test_five_plan_table_is_on_the_pages_that_list_plans():
     for rel in (
         "index.html",
         "pricing.html",
-        "payroll-for-trades/index.html",
-        "services/index.html",
-        "bookkeeping-and-xero-for-trades/index.html",
+        "pricing.md",
+        "llms.txt",
     ):
         text = (ROOT / rel).read_text(encoding="utf-8")
-        assert "Weekly Visibility" not in text, rel
-        assert "1,950" not in text, rel
-        assert "Service Protection" not in text, rel
-        assert "$990" not in text, rel
-    home = (ROOT / "index.html").read_text(encoding="utf-8")
-    assert "Compliance Foundations" in home
-    assert "Per business, application only" in (ROOT / "pricing.html").read_text(encoding="utf-8")
+        assert "Weekly Visibility" in text, rel
+        assert "Service Protection" in text, rel
+        assert "1,950" in text, rel
+    payroll = (ROOT / "payroll-for-trades" / "index.html").read_text(encoding="utf-8")
+    assert "no extra-employee charge" in payroll
+    assert "On Service Protection" in payroll
 
 
 def test_homepage_schema_names_both_business_types():
@@ -1272,21 +1271,22 @@ def test_homepage_schema_names_both_business_types():
     assert '"@type":["AccountingService","LocalBusiness"]' in html
     assert "South East Queensland" in html
     assert "instagram.com/pink_accounting" in html
-    assert "Weekly Visibility" not in html
+    assert "Weekly Visibility" in html
 
 
-def test_job_profit_states_the_extra_employee_charge_and_whatsapp_is_only_an_invitation():
+def test_job_profit_has_no_extra_employee_charge_and_whatsapp_invite_stays():
     charge = (
         "Payroll above five staff is $25 + GST per extra employee per month, "
         "unless you move up to the higher tier."
     )
     pricing = (ROOT / "pricing.html").read_text(encoding="utf-8")
-    assert charge in pricing
-    assert "no extra-employee charge" not in pricing
-    compliance = pricing.split('id="card-compliance"', 1)[1].split("</article>", 1)[0]
-    assert "$25" not in compliance
-    plans = pricing.split('id="job-profit"', 1)[1].split("<footer", 1)[0]
-    assert "WhatsApp" not in plans
+    assert "no extra-employee charge" in pricing
+    job = pricing.split('id="level-job"', 1)[1].split('id="level-weekly"', 1)[0]
+    assert "no extra-employee charge" in job
+    assert "$25" not in job
+    service = pricing.split('id="level-service"', 1)[1].split("</table>", 1)[0]
+    assert charge in service
+    assert "We review the plan once you reach 10 to 15 staff." in service
     payroll = (ROOT / "payroll-for-trades" / "index.html").read_text(encoding="utf-8")
     assert charge in payroll
     assert charge in (ROOT / "pricing.md").read_text(encoding="utf-8")

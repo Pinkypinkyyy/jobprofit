@@ -55,12 +55,7 @@ FORM_ORIGIN = "https://formsubmit.co"
 FORM_EMAIL = ID["office"]["email"]
 FORM_ENDPOINT = f"{FORM_ORIGIN}/{FORM_EMAIL}"
 FORM_AJAX_ENDPOINT = f"{FORM_ORIGIN}/ajax/{FORM_EMAIL}"
-# Job Profit payroll loader. Compliance Foundations does not include payroll.
-# The higher tier is Ready to Scale. Do not describe WhatsApp as part of a plan.
-PAYROLL_ABOVE_FIVE = (
-    "Payroll above five staff is $25 + GST per extra employee per month, "
-    "unless you move up to the higher tier."
-)
+# WhatsApp is a contact invitation, not a plan inclusion.
 WHATSAPP_URL = "https://wa.me/61452522570"
 WHATSAPP_INVITE = (
     f'Prefer to text? Message us on WhatsApp at <a href="{WHATSAPP_URL}">0452 522 570</a>.'
@@ -240,9 +235,11 @@ def service_profit_node():
             "@type": "OfferCatalog",
             "name": "Service Profit plans",
             "itemListElement": [
-                {"@type": "Offer", "name": "Compliance Foundations", "price": "550.00", "priceCurrency": "AUD", "url": f"{ORIGIN}/pricing.html#level-compliance"},
                 {"@type": "Offer", "name": "Job Profit", "price": "1650.00", "priceCurrency": "AUD", "url": f"{ORIGIN}/pricing.html#level-job"},
+                {"@type": "Offer", "name": "Weekly Visibility", "price": "1950.00", "priceCurrency": "AUD", "url": f"{ORIGIN}/pricing.html#level-weekly"},
                 {"@type": "Offer", "name": "Ready to Scale", "price": "3500.00", "priceCurrency": "AUD", "url": f"{ORIGIN}/pricing.html#level-scale"},
+                {"@type": "Offer", "name": "Compliance", "price": "550.00", "priceCurrency": "AUD", "url": f"{ORIGIN}/pricing.html#level-compliance"},
+                {"@type": "Offer", "name": "Service Protection", "price": "990.00", "priceCurrency": "AUD", "url": f"{ORIGIN}/pricing.html#level-service"},
             ],
         },
         "areaServed": [

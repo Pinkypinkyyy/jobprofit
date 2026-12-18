@@ -2,7 +2,7 @@
 
 import re
 
-from shared import ID, IMG_VERSION, PAYROLL_ABOVE_FIVE, trust_line, ORIGIN, faq_node, footer, head, jsonld, nav, service_node, webp_srcset
+from shared import ID, IMG_VERSION, trust_line, ORIGIN, faq_node, footer, head, jsonld, nav, service_node, webp_srcset
 
 STEM_SIZE = {
     "tech-hvac": (838, 1059),
@@ -127,7 +127,7 @@ def air_con():
         <p>Air con work moves in vans and on roofs. FBT on utes and phones is not a June surprise if it is watched in the file. Tax and BAS are held with the hours and the cash. You stay on the tools.</p>
         <h2>Who this page is for</h2>
         <p>Air con and refrigeration businesses in Queensland, with people on the tools or about to put someone on, who quote work and could not say today which of last month's jobs made money. One trading entity unless the letter says otherwise.</p>
-        <p>Not a fit if you only want the annual return lodged. That is Compliance Foundations at $550 + GST a month, and we will say so on the call.</p>
+        <p>Not a fit if you only want the annual return lodged. That is Compliance at $550 + GST a month, and we will say so on the call.</p>
       </div>
 {same_offer()}
       <div class="faq">{faq_html}</div>
@@ -259,7 +259,7 @@ def construction():
         <p>A subcontractor invoice is easy to see. Materials sitting for a job that has not billed yet are not. The bank can look full while both are waiting. We pull GST, PAYG, super and wages out of that balance so you know what is actually yours to spend.</p>
         <h2>Who this page is for</h2>
         <p>Construction companies, builders, head contractors, and fit-out, maintenance and installation businesses in Queensland. People on the tools, in the office, or about to put someone on. One trading entity unless the letter says otherwise.</p>
-        <p>Not a fit if you only want the annual return lodged. That is Compliance Foundations at $550 + GST a month.</p>
+        <p>Not a fit if you only want the annual return lodged. That is Compliance at $550 + GST a month.</p>
       </div>
 {same_offer()}
       <div class="faq">{faq_html}</div>
@@ -564,7 +564,7 @@ def services():
         [
             (
                 "Do I have to take all of these?",
-                "No. Compliance Foundations at $550 + GST a month covers one entity's financial statements, business tax return, BAS and IAS, and the ASIC annual review, from a file already in order. Owners' individual tax returns are quoted separately. Job Profit adds the job and cash look, with books and pay handled. Bookkeeping sits inside Job Profit, not in Compliance Foundations.",
+                "No. Compliance at $550 + GST a month covers one entity's financial statements, business tax return, BAS and IAS, and the ASIC annual review, from a file already in order. Owners' individual tax returns are quoted separately. Job Profit adds the job and cash look, with books and pay handled and no extra-employee charge. Need bookkeeping too? Move to Service Protection or Margin Protection at $990.",
             ),
             NOT_PERSONAL,
         ],
@@ -589,7 +589,7 @@ def tax_agent():
         <h2>TPAR, if you pay subcontractors</h2>
         <p>If building and construction services make up 10% or more of your GST turnover and you pay contractors for that work, the ATO expects a taxable payments annual report by 28 August. Electrical, air con and fit-out businesses often fall in. We check whether yours does, and the letter says whether lodging it is inside your plan.</p>
         <h2>Who this page is for</h2>
-        <p>Trade businesses in Queensland that want the return lodged by the same people who hold the books. If you only need the annual return, that is Compliance Foundations at $550 + GST a month, and we will say so on the call.</p>""",
+        <p>Trade businesses in Queensland that want the return lodged by the same people who hold the books. If you only need the annual return, that is Compliance at $550 + GST a month, and we will say so on the call.</p>""",
         [
             (
                 "Are you a registered tax agent?",
@@ -617,7 +617,7 @@ def bas_gst():
         <h2>PAYG withholding and instalments</h2>
         <p>If you have staff, the PAYG withheld from their pay goes on the BAS. If the business pays PAYG instalments, those sit there too. None of it is yours, even while it sits in your account. <a href="/cash-that-is-yours/">Cash that is yours</a>.</p>
         <h2>Who this page is for</h2>
-        <p>Air con, electrical and construction services businesses in Queensland that lodge a BAS and want the cash for it held, not found. BAS and GST are inside every plan, from Compliance Foundations at $550 + GST a month.</p>""",
+        <p>Air con, electrical and construction services businesses in Queensland that lodge a BAS and want the cash for it held, not found. BAS and GST are inside every plan, from Compliance at $550 + GST a month.</p>""",
         [
             (
                 "Are you a BAS agent?",
@@ -641,14 +641,14 @@ def payroll():
         "Payroll",
         "Payroll services in Brendale: pay runs, STP and super",
         "Pay runs, Single Touch Payroll and super, done in Xero by a registered tax agent. Since 1 July 2026 super is paid with every pay.",
-        f"""        <h2>Payday Super changed the rhythm</h2>
+        """        <h2>Payday Super changed the rhythm</h2>
         <p>From 1 July 2026 employers pay super guarantee with each pay, at 12% of qualifying earnings, and the fund has to receive it within seven business days. Quarterly super payments are gone, and so is the Small Business Superannuation Clearing House, which closed on 1 July 2026. We run super on the pay cycle so it lands on time.</p>
         <h2>Single Touch Payroll</h2>
         <p>Every pay run is reported to the ATO through Single Touch Payroll from Xero. End of year finalisation is part of the job, so your people's income statements are ready when they need them.</p>
         <h2>Apprentices, staff and subcontractors</h2>
         <p>An apprentice costs more than the hourly rate, and a subcontractor who works like staff can bring super and payroll obligations with them. We show the true cost in the file. Award rates and contracts come from Fair Work, not from us. The Fair Work Ombudsman's pay calculator is the place to check a rate. <a href="/can-i-afford-another-technician/">Can I afford another technician?</a></p>
         <h2>How payroll is priced</h2>
-        <p>Payroll sits inside Job Profit and Ready to Scale. On Job Profit, {PAYROLL_ABOVE_FIVE} Compliance Foundations does not include payroll processing. The letter sets the scope for one business entity.</p>""",
+        <p>On Service Protection, payroll for up to five staff sits inside the plan. Payroll above five staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff. Job Profit, Weekly Visibility and Ready to Scale include payroll with no extra-employee charge.</p>""",
         [
             (
                 "Do you use Xero Payroll?",
@@ -683,7 +683,7 @@ def bookkeeping_xero():
         <h2>Your job software feeds Xero. We work in Xero.</h2>
         <p>We set up Xero. We do not set up or run your job software; that is an implementer's job, and we will say so. <a href="/job-software-and-your-accountant/">You already have job software</a>.</p>
         <h2>How bookkeeping is priced</h2>
-        <p>Books and pay runs sit inside Job Profit. Compliance Foundations does not include bookkeeping. Xero setup for a new file, with no historical clean-up, is $950 + GST. Catch-up of earlier periods is quoted separately.</p>""",
+        <p>Need bookkeeping too? Move to Service Protection or Margin Protection at $990. Inside Job Profit and Service Protection, books and pay are already handled. Xero setup is quoted once, after we have seen what you have.</p>""",
         [
             (
                 "Are you a bookkeeper or an accountant?",
@@ -691,7 +691,7 @@ def bookkeeping_xero():
             ),
             (
                 "Can I keep doing my own bookkeeping?",
-                "Yes. If the file is in order each month, Compliance Foundations can run on its own. Books and pay runs sit inside Job Profit. We will tell you on the call which it is.",
+                "Yes. If the file is in order each month, Compliance can run on its own. Need bookkeeping too? Move to Service Protection or Margin Protection at $990. Inside Job Profit and Service Protection the books and pay are handled. We will tell you on the call which it is.",
             ),
             CATCH_UP,
         ],
