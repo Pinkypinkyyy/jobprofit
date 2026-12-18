@@ -63,8 +63,12 @@ def test_book_uses_call_with_pinky_calendar():
 
 def test_pricing_page_exists():
     text = (ROOT / "pricing.html").read_text(encoding="utf-8")
-    for plan in ("Job Profit", "Weekly Visibility", "Ready to Scale", "Compliance"):
+    for plan in ("Job Profit", "Ready to Scale", "Compliance Foundations"):
         assert plan in text
+    assert "Weekly Visibility" not in text
+    assert "1,950" not in text
+    assert "Service Protection" not in text
+    assert "$990" not in text
     assert "What is in Job Profit?" in text
     assert "FAQPage" in text
     nav_home = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -338,8 +342,9 @@ def test_forms_have_captcha_and_honeypot():
 
 def test_contact_has_a_form_not_just_phone_and_email():
     html = (ROOT / "contact.html").read_text(encoding="utf-8")
-    # Relay stays on admin@ until hello@ is activated at FormSubmit.
-    assert 'action="https://formsubmit.co/admin@pinktax.com.au"' in html
+    # Posts to hello@. FormSubmit still has to be confirmed by that mailbox
+    # before a real submission is delivered. Do not submit the form to test it.
+    assert 'action="https://formsubmit.co/hello@pinktax.com.au"' in html
     assert 'name="message"' in html
     # The short form, not the full book.html intake.
     assert 'name="revenue"' not in html
@@ -380,7 +385,10 @@ def test_titles_fit_a_search_result():
         m = re.search(r"<title>(.*?)</title>", html, re.S)
         if not m:
             continue
-        assert len(m.group(1)) <= 62, f"{page.name} title is {len(m.group(1))} chars"
+        title = m.group(1)
+        # S1 specifies this homepage title. It is longer than a typical snippet.
+        limit = 90 if title.startswith("Accountants Brendale |") else 62
+        assert len(title) <= limit, f"{page.name} title is {len(title)} chars"
 
 
 def test_schema_points_at_the_google_business_profile():
@@ -587,7 +595,8 @@ def test_homepage_lets_a_visitor_rule_themselves_out():
     # Willingness to exclude is the trust signal. It must survive edits.
     assert "You are a builder" in html
     assert "pinktax.com.au" in html
-    assert "Compliance at $550" in html
+    assert "Compliance Foundations at $550" in html
+    assert "You run a hospitality venue" in html
 
 
 def test_homepage_says_what_happens_after_the_call():
@@ -961,8 +970,8 @@ def test_the_crew_check_puts_the_fee_next_to_the_leak():
     assert m, "crew result must state the annual fee"
     annual = int(m.group(1).replace(",", ""))
     pricing = (ROOT / "pricing.html").read_text(encoding="utf-8")
-    monthly = re.search(r"\$([0-9,]+) \+ GST", pricing)
-    assert monthly, "pricing page must state the monthly fee"
+    monthly = re.search(r"<h2>Job Profit</h2>\s*<div class=\"fprice\">\$([0-9,]+)", pricing)
+    assert monthly, "pricing page must state the Job Profit monthly fee"
     assert annual == int(monthly.group(1).replace(",", "")) * 12, (
         f"nav.js says {annual} a year, pricing says {monthly.group(1)} a month"
     )
@@ -1012,7 +1021,11 @@ def test_home_h1_says_accountant_and_brendale():
     # then who it is for, then the hook.
     for word in ("accountants", "bookkeepers", "tax agents", "brendale"):
         assert word in heading, word
-    assert '<p class="hook">For air con, electrical and construction businesses.</p>' in home
+    assert '<p class="hook">For technical service businesses: air conditioning and refrigeration, electrical and construction services.</p>' in home
+    assert 'class="entity"' in home
+    assert "Compliance Foundations" in home
+    assert "Weekly Visibility" not in home
+    assert "1,950" not in home
     assert "You quoted 6 hours. You did 9." in home
     assert 'class="trust-line"' in home and 'class="call-icon"' in home
 
@@ -1174,28 +1187,90 @@ PUBLIC_EMAIL = "hello@pinktax.com.au"
 RELAY_EMAIL = "admin@pinktax.com.au"
 
 
-def test_public_contact_is_hello_and_form_relay_stays_admin():
-    """Published mailbox is hello@. The FormSubmit relay and the ajax mailto
-    fallback stay on admin@ until that address is activated at FormSubmit."""
+def test_public_contact_is_hello_and_form_posts_there():
+    """Published mailbox is hello@. The FormSubmit action posts there too.
+    Delivery still needs the hello@ owner to confirm FormSubmit's activation
+    email. nav.js builds the mailto fallback from the form action, so the
+    address is not hardcoded in the script."""
     assert _identity()["office"]["email"] == PUBLIC_EMAIL
     relay = (
-        f"https://formsubmit.co/{RELAY_EMAIL}",
-        f"https://formsubmit.co/ajax/{RELAY_EMAIL}",
+        f"https://formsubmit.co/{PUBLIC_EMAIL}",
+        f"https://formsubmit.co/ajax/{PUBLIC_EMAIL}",
     )
     for p in PAGES:
         html = p.read_text(encoding="utf-8")
         assert f"mailto:{PUBLIC_EMAIL}" in html, p.name
-        stripped = html
-        for url in relay:
-            stripped = stripped.replace(url, "")
-        assert RELAY_EMAIL not in stripped, p.name
+        assert RELAY_EMAIL not in html, p.name
         assert f'"email":"{PUBLIC_EMAIL}"' in html or '"email":' not in html, p.name
     contact = (ROOT / "contact.html").read_text(encoding="utf-8")
     assert f'action="{relay[0]}"' in contact
     assert f'data-ajax="{relay[1]}"' in contact
     js = (ROOT / "nav.js").read_text(encoding="utf-8")
-    assert f"mailto:{RELAY_EMAIL}?subject=" in js
+    assert 'form.getAttribute("action")' in js
+    assert "mailto:" in js
+    assert RELAY_EMAIL not in js
     assert PUBLIC_EMAIL not in js
+
+
+def test_privacy_path_redirects_and_names_gohighlevel():
+    """/privacy/ was a 404. GitHub Pages cannot send a 301, so the folder
+    page refreshes to /privacy.html, which holds the AI section."""
+    alias = (ROOT / "privacy" / "index.html").read_text(encoding="utf-8")
+    assert 'http-equiv="refresh" content="0;url=/privacy.html"' in alias
+    assert 'rel="canonical" href="https://www.serviceprofit.com.au/privacy.html"' in alias
+    page = (ROOT / "privacy.html").read_text(encoding="utf-8")
+    assert "AI and automated systems" in page
+    assert "GoHighLevel" in page
+    assert "Microsoft Bookings" not in page
+    terms = (ROOT / "terms.html").read_text(encoding="utf-8")
+    assert "GoHighLevel" in terms
+    assert "Microsoft Bookings" not in terms
+
+
+def test_booking_page_has_the_collection_notice():
+    html = (ROOT / "book.html").read_text(encoding="utf-8")
+    notice = "We use your details to answer this enquiry. We use AI and automated tools in handling enquiries."
+    assert notice in html
+    assert html.index(notice) < html.index("Open full-screen booking")
+    assert 'href="/privacy.html"' in html
+
+
+def test_faq_jsonld_only_covers_questions_on_the_page():
+    import re
+    for p in PAGES:
+        html = p.read_text(encoding="utf-8")
+        visible = re.sub(r"<script\b[^>]*>.*?</script>", " ", html, flags=re.S)
+        for node in _ld_blocks(html):
+            if node.get("@type") != "FAQPage":
+                continue
+            for q in node["mainEntity"]:
+                assert q["name"] in visible, f"{p}: FAQ not on the page: {q['name']}"
+
+
+def test_dropped_fees_are_gone_from_the_pages_that_showed_them():
+    for rel in (
+        "index.html",
+        "pricing.html",
+        "payroll-for-trades/index.html",
+        "services/index.html",
+        "bookkeeping-and-xero-for-trades/index.html",
+    ):
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        assert "Weekly Visibility" not in text, rel
+        assert "1,950" not in text, rel
+        assert "Service Protection" not in text, rel
+        assert "$990" not in text, rel
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert "Compliance Foundations" in home
+    assert "Per business, application only" in (ROOT / "pricing.html").read_text(encoding="utf-8")
+
+
+def test_homepage_schema_names_both_business_types():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert '"@type":["AccountingService","LocalBusiness"]' in html
+    assert "South East Queensland" in html
+    assert "instagram.com/pink_accounting" in html
+    assert "Weekly Visibility" not in html
 
 
 def test_only_real_enquiries_count_as_leads():

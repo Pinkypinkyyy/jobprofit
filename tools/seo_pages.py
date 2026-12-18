@@ -24,7 +24,7 @@ def picture(stem, alt, extra="", lazy=True, sizes="(max-width:940px) 100vw, 55vw
 
 def same_offer():
     return """        <div class="same-offer">
-          <p>Same plans as the rest of Service Profit. Not a separate HVAC product, not a separate electrical product. Job Profit is $1,650 + GST a month for most files. The letter is the quote.</p>
+          <p>Same plans as the rest of Service Profit. Not a separate air conditioning product, not a separate electrical product. Job Profit is $1,650 + GST a month for most files. The letter is the quote.</p>
           <p><a href="/pricing.html">See the plans</a> · <a href="/system.html#weekly">See what lands on Monday</a> · <a href="/book.html">Book 15 minutes</a></p>
         </div>"""
 
@@ -127,7 +127,7 @@ def air_con():
         <p>Air con work moves in vans and on roofs. FBT on utes and phones is not a June surprise if it is watched in the file. Tax and BAS are held with the hours and the cash. You stay on the tools.</p>
         <h2>Who this page is for</h2>
         <p>Air con and refrigeration businesses in Queensland, with people on the tools or about to put someone on, who quote work and could not say today which of last month's jobs made money. One trading entity unless the letter says otherwise.</p>
-        <p>Not a fit if you only want the annual return lodged. That is Compliance at $550 + GST a month, and we will say so on the call.</p>
+        <p>Not a fit if you only want the annual return lodged. That is Compliance Foundations at $550 + GST a month, and we will say so on the call.</p>
       </div>
 {same_offer()}
       <div class="faq">{faq_html}</div>
@@ -212,7 +212,7 @@ def construction():
             "No. Construction services here means fit-out, maintenance and installation. Not head contracting. If you are a builder, we will say so on the call and we will not take the file.",
         ),
         (
-            "Is this a different plan to HVAC and electrical?",
+            "Is this a different plan to air conditioning and electrical?",
             "No. Same plans. Job Profit is $1,650 + GST a month for most files. The letter is the quote.",
         ),
         (
@@ -259,7 +259,7 @@ def construction():
         <p>A subcontractor invoice is easy to see. Materials sitting for a job that has not billed yet are not. The bank can look full while both are waiting. We pull GST, PAYG, super and wages out of that balance so you know what is actually yours to spend.</p>
         <h2>Who this page is for</h2>
         <p>Construction services in Queensland: fit-out, maintenance, installation. People on the tools, or about to put someone on. One trading entity unless the letter says otherwise.</p>
-        <p>Not a fit if you are a builder, or if you only want the annual return lodged. That is Compliance at $550 + GST a month.</p>
+        <p>Not a fit if you are a builder, or if you only want the annual return lodged. That is Compliance Foundations at $550 + GST a month.</p>
       </div>
 {same_offer()}
       <div class="faq">{faq_html}</div>
@@ -438,7 +438,7 @@ def job_software():
         ),
     ]
     extra = jsonld(service_node(
-        "Accounting for trade businesses running job management software",
+        "Accounting for technical service businesses running job management software",
         f"{ORIGIN}/{slug}/",
         "Your job software prices the job. We reconcile the bank, split out what is actually yours after GST, PAYG, super and wages, and hold tax and BAS.",
     )) + jsonld(faq_node(faqs))
@@ -473,7 +473,7 @@ def job_software():
         <p>What we hold is the accounting: the bank reconciled, GST, PAYG, super and wages separated out so you know what you can actually spend, FBT watched in the file, and income tax and BAS held for one trading entity as written in the letter.</p>
         <h2>Who this page is for</h2>
         <p>Air con and refrigeration, electrical, or construction services businesses in Queensland who already run a job system and still could not say, today, which of last month's jobs made money once the bank had its say.</p>
-        <p>Not a fit if what you actually want is someone to run the job software itself. That is a different trade to ours.</p>
+        <p>Not a fit if what you actually want is someone to run the job software itself. That is a different line of work to ours.</p>
       </div>
 {same_offer()}
       <div class="faq">{faq_html}</div>
@@ -538,37 +538,37 @@ CATCH_UP = (
 def services():
     return service_page(
         "services",
-        "Accounting services for trades | Tax, BAS, payroll, Xero",
+        "Technical service accounting | Tax, BAS, payroll, Xero",
         "Accountant, tax agent, BAS, bookkeeping, payroll and Xero setup for air con, electrical and construction businesses. Pink Accounting, Brendale, Queensland.",
         "Services",
-        "Accounting, tax and bookkeeping services for trades",
+        "Accounting, tax and bookkeeping for technical service businesses",
         "Tax, BAS, bookkeeping, payroll and the numbers that show which jobs paid. One firm, one file, a registered tax agent.",
         f"""        <h2>Business accounting and job profit</h2>
         <p>The core of Service Profit. Every Monday: hours quoted against hours on the tools, and how much of the bank is yours once GST, PAYG, super and wages come out. <a href="/system.html">See what lands on Monday</a>.</p>
         <h2>Tax agent and income tax returns</h2>
-        <p>The business return, the financial statements behind it and the FBT return, prepared and lodged by a registered tax agent. <a href="/tax-agent-for-trades/">Tax agent for trades</a>.</p>
+        <p>The business return, the financial statements behind it and the FBT return, prepared and lodged by a registered tax agent. <a href="/tax-agent-for-trades/">Tax agent for technical service businesses</a>.</p>
         <h2>Tax planning</h2>
         <p>We look at the year in May, while there is still time to act, not in August when the bill is already set. <a href="/tax-agent-for-trades/#planning">How tax planning works here</a>.</p>
         <h2>BAS and GST</h2>
-        <p>Activity statements prepared and lodged, with GST and PAYG kept apart from your cash all quarter. <a href="/bas-and-gst-for-trades/">BAS and GST for trades</a>.</p>
+        <p>Activity statements prepared and lodged, with GST and PAYG kept apart from your cash all quarter. <a href="/bas-and-gst-for-trades/">BAS and GST for technical service businesses</a>.</p>
         <h2>Bookkeeping</h2>
-        <p>The bank reconciled in Xero, supplier bills matched, receipts attached. <a href="/bookkeeping-and-xero-for-trades/">Bookkeeping for trades</a>.</p>
+        <p>The bank reconciled in Xero, supplier bills matched, receipts attached. <a href="/bookkeeping-and-xero-for-trades/">Bookkeeping for technical service businesses</a>.</p>
         <h2>Xero setup</h2>
-        <p>Accounts that split labour, materials and subcontractors, bank feeds on, job software feeding in once. <a href="/bookkeeping-and-xero-for-trades/#xero">Xero setup for trades</a>.</p>
+        <p>Accounts that split labour, materials and subcontractors, bank feeds on, job software feeding in once. <a href="/bookkeeping-and-xero-for-trades/#xero">Xero setup for technical service businesses</a>.</p>
         <h2>Payroll and super</h2>
-        <p>Pay runs, Single Touch Payroll and Payday Super, with apprentices and subcontractors counted at their true cost. <a href="/payroll-for-trades/">Payroll for trades</a>.</p>
+        <p>Pay runs, Single Touch Payroll and Payday Super, with apprentices and subcontractors counted at their true cost. <a href="/payroll-for-trades/">Payroll for technical service businesses</a>.</p>
         <h2>Business advisory</h2>
         <p>Advice here means the numbers behind a real decision: can you afford another technician, can you draw more, should you hold cash for the tax. <a href="/can-i-afford-another-technician/">Can I afford another technician?</a> A written forecast sits in the Ready to Scale plan.</p>
         <h2>Where we are</h2>
-        <p>{ID["office"]["street"]}, Brendale. For trade businesses across Queensland. <a href="/accountant-brendale/">Accountant in Brendale</a>.</p>""",
+        <p>{ID["office"]["street"]}, Brendale. For technical service businesses across Queensland. <a href="/accountant-brendale/">Accountant in Brendale</a>.</p>""",
         [
             (
                 "Do I have to take all of these?",
-                "No. Compliance at $550 + GST a month covers one entity's financial statements, business tax return, BAS and IAS, and the ASIC annual review, from a file already in order. Owners' individual tax returns are quoted separately. Job Profit adds the job and cash look, with books and pay handled and no extra-employee charge. Need bookkeeping too? Move to Service Protection or Margin Protection at $990.",
+                "No. Compliance Foundations at $550 + GST a month covers one entity's financial statements, business tax return, BAS and IAS, and the ASIC annual review, from a file already in order. Owners' individual tax returns are quoted separately. Job Profit adds the job and cash look, with books and pay handled. Bookkeeping sits inside Job Profit, not in Compliance Foundations.",
             ),
             NOT_PERSONAL,
         ],
-        "Accounting, tax, BAS, bookkeeping and payroll for trade businesses",
+        "Accounting, tax, BAS, bookkeeping and payroll for technical service businesses",
     )
 
 
@@ -589,7 +589,7 @@ def tax_agent():
         <h2>TPAR, if you pay subcontractors</h2>
         <p>If building and construction services make up 10% or more of your GST turnover and you pay contractors for that work, the ATO expects a taxable payments annual report by 28 August. Electrical, air con and fit-out businesses often fall in. We check whether yours does, and the letter says whether lodging it is inside your plan.</p>
         <h2>Who this page is for</h2>
-        <p>Trade businesses in Queensland that want the return lodged by the same people who hold the books. If you only need the annual return, that is Compliance at $550 + GST a month, and we will say so on the call.</p>""",
+        <p>Technical service businesses in Queensland that want the return lodged by the same people who hold the books. If you only need the annual return, that is Compliance Foundations at $550 + GST a month, and we will say so on the call.</p>""",
         [
             (
                 "Are you a registered tax agent?",
@@ -598,7 +598,7 @@ def tax_agent():
             CATCH_UP,
             NOT_PERSONAL,
         ],
-        "Tax agent for trade businesses, Queensland",
+        "Tax agent for technical service businesses, Queensland",
     )
 
 
@@ -613,11 +613,11 @@ def bas_gst():
         """        <h2>BAS services come with the tax agent registration</h2>
         <p>Pink Accounting is a registered tax agent. Under the Tax Practitioners Board rules that registration covers BAS services, so we prepare and lodge activity statements ourselves. You will not find us listed as a separate BAS agent because we do not need to be.</p>
         <h2>GST on deposits, progress claims and materials</h2>
-        <p>Trade work bills in pieces: a deposit, a progress claim, a variation, the final invoice. Materials go on the card before the customer pays. If the business reports GST on an accruals basis, GST can be owed before the money arrives. We check which basis you report on and match the BAS to it.</p>
+        <p>Technical service work bills in pieces: a deposit, a progress claim, a variation, the final invoice. Materials go on the card before the customer pays. If the business reports GST on an accruals basis, GST can be owed before the money arrives. We check which basis you report on and match the BAS to it.</p>
         <h2>PAYG withholding and instalments</h2>
         <p>If you have staff, the PAYG withheld from their pay goes on the BAS. If the business pays PAYG instalments, those sit there too. None of it is yours, even while it sits in your account. <a href="/cash-that-is-yours/">Cash that is yours</a>.</p>
         <h2>Who this page is for</h2>
-        <p>Air con, electrical and construction services businesses in Queensland that lodge a BAS and want the cash for it held, not found. BAS and GST are inside every plan, from Compliance at $550 + GST a month.</p>""",
+        <p>Air con, electrical and construction services businesses in Queensland that lodge a BAS and want the cash for it held, not found. BAS and GST are inside every plan, from Compliance Foundations at $550 + GST a month.</p>""",
         [
             (
                 "Are you a BAS agent?",
@@ -629,7 +629,7 @@ def bas_gst():
             ),
             CATCH_UP,
         ],
-        "BAS and GST for trade businesses, Queensland",
+        "BAS and GST for technical service businesses, Queensland",
     )
 
 
@@ -648,7 +648,7 @@ def payroll():
         <h2>Apprentices, staff and subcontractors</h2>
         <p>An apprentice costs more than the hourly rate, and a subcontractor who works like staff can bring super and payroll obligations with them. We show the true cost in the file. Award rates and contracts come from Fair Work, not from us. The Fair Work Ombudsman's pay calculator is the place to check a rate. <a href="/can-i-afford-another-technician/">Can I afford another technician?</a></p>
         <h2>How payroll is priced</h2>
-        <p>On Service Protection, payroll for up to five staff sits inside the plan. Above that, there is a fee of $25 + GST per extra employee per month, unless you move up to the higher tier. We review that plan once you reach 10 to 15 staff. Job Profit, Weekly Visibility and Ready to Scale include payroll with no extra-employee charge.</p>""",
+        <p>Payroll sits inside Job Profit and Ready to Scale. Compliance Foundations does not include payroll processing. The letter sets the scope for one business entity.</p>""",
         [
             (
                 "Do you use Xero Payroll?",
@@ -660,7 +660,7 @@ def payroll():
             ),
             CATCH_UP,
         ],
-        "Payroll and super for trade businesses, Queensland",
+        "Payroll and super for technical service businesses, Queensland",
     )
 
 
@@ -678,12 +678,12 @@ def bookkeeping_xero():
         <p>Our method is a two-person check. One person works through the period. A second person, who did not do that work, reviews it in live Xero before it is signed off. Anything they disagree on goes back and is fixed in Xero, not explained away.</p>
         <ul><li>The bank in Xero is agreed to your bank statement</li><li>Wholesaler and subcontractor accounts are agreed to their own statements, or the difference is named</li><li>Pay runs are traced through STP, the bank and the super fund</li><li>The BAS figures are agreed to the file and to what was lodged before</li><li>Opening balances are checked against last year's finished figures</li></ul>
         <p>The principal reviews the BAS or tax return before it is lodged.</p>
-        <h2 id="xero">Xero setup for a trade business</h2>
-        <p>A chart of accounts that splits labour, materials and subcontractors. Bank feeds on. Tracking by trade or crew where it helps. Your job software connected so invoices land once, not twice. If you are moving from another accounting system, the opening balances are mapped before anything is switched off.</p>
+        <h2 id="xero">Xero setup for a technical service business</h2>
+        <p>A chart of accounts that splits labour, materials and subcontractors. Bank feeds on. Tracking by type of work or crew where it helps. Your job software connected so invoices land once, not twice. If you are moving from another accounting system, the opening balances are mapped before anything is switched off.</p>
         <h2>Your job software feeds Xero. We work in Xero.</h2>
         <p>We set up Xero. We do not set up or run your job software; that is an implementer's job, and we will say so. <a href="/job-software-and-your-accountant/">You already have job software</a>.</p>
         <h2>How bookkeeping is priced</h2>
-        <p>Need bookkeeping too? Move to Service Protection or Margin Protection at $990. Inside Job Profit and Service Protection, books and pay are already handled. Xero setup is quoted once, after we have seen what you have.</p>""",
+        <p>Books and pay runs sit inside Job Profit. Compliance Foundations does not include bookkeeping. Xero setup for a new file, with no historical clean-up, is $950 + GST. Catch-up of earlier periods is quoted separately.</p>""",
         [
             (
                 "Are you a bookkeeper or an accountant?",
@@ -691,11 +691,11 @@ def bookkeeping_xero():
             ),
             (
                 "Can I keep doing my own bookkeeping?",
-                "Yes. If the file is in order each month, Compliance can run on its own. Need bookkeeping too? Move to Service Protection or Margin Protection at $990. Inside Job Profit and Service Protection the books and pay are handled. We will tell you on the call which it is.",
+                "Yes. If the file is in order each month, Compliance Foundations can run on its own. Books and pay runs sit inside Job Profit. We will tell you on the call which it is.",
             ),
             CATCH_UP,
         ],
-        "Bookkeeping and Xero setup for trade businesses, Queensland",
+        "Bookkeeping and Xero setup for technical service businesses, Queensland",
     )
 
 
@@ -710,7 +710,7 @@ def brendale():
         f"""        <h2>Come in, or stay on the job</h2>
         <p>Office hours are {ID["office"]["hours"]["display"]}. 15-minute calls run Monday to Thursday. Most of the work does not need you to leave site: the file is in Xero, the first call is 15 minutes, and the Monday numbers come to you.</p>
         <h2>Moreton Bay, north Brisbane and the rest of Queensland</h2>
-        <p>Strathpine, Lawnton, Bray Park, Albany Creek, Warner, Petrie, Kallangur and North Lakes are close enough to meet at the office. Further out, the work runs the same way by phone and Xero. Service Profit takes trade businesses anywhere in Queensland.</p>
+        <p>Strathpine, Lawnton, Bray Park, Albany Creek, Warner, Petrie, Kallangur and North Lakes are close enough to meet at the office. Further out, the work runs the same way by phone and Xero. Service Profit takes technical service businesses anywhere in Queensland.</p>
         <h2>What we do from Brendale</h2>
         <p><a href="/tax-agent-for-trades/">Tax returns and tax planning</a> · <a href="/bas-and-gst-for-trades/">BAS and GST</a> · <a href="/bookkeeping-and-xero-for-trades/">Bookkeeping and Xero setup</a> · <a href="/payroll-for-trades/">Payroll and super</a> · <a href="/system.html">Job profit every Monday</a> · <a href="/services/">All services</a></p>
         <h2>Who this page is for</h2>
@@ -725,7 +725,7 @@ def brendale():
                 "Yes. Book the 15-minute call first. If it makes sense to meet, we set a time at Kremzow Rd.",
             ),
         ],
-        "Accountant in Brendale for trade businesses",
+        "Accountant in Brendale for technical service businesses",
     )
 
 

@@ -1,13 +1,13 @@
 # Service Profit
 
-A **Pink Accounting** service for HVAC, electrical and construction service businesses in Queensland.
+A **Pink Accounting** service for technical service businesses: air conditioning and refrigeration, electrical and construction services in Queensland.
 
 Public site: GitHub Pages from this repository (`www.serviceprofit.com.au`).
 
 Entity: Pink Accounting & Tax Solutions Pty Ltd  
 ABN 51 682 301 891 · Registered Tax Agent 26284368
 
-Booking calendar is the Service Profit Bookings page (`ServiceProfit@pinktax.com.au`), not the hospitality diary. `book.html` also has a form to admin@pinktax.com.au if none of the times suit.
+Booking calendar is the Service Profit Bookings page (`ServiceProfit@pinktax.com.au`), not the hospitality diary. `contact.html` posts the enquiry form to hello@pinktax.com.au through FormSubmit. FormSubmit will not deliver to that address until the mailbox owner opens FormSubmit's confirmation email and clicks the activation link. Do not submit the form to trigger that email.
 
 Pricing lives at `pricing.html` so the plans can be linked and indexed.
 
@@ -51,7 +51,7 @@ your own rating breaches Google's structured data policy.
 ## One business, one identity (HB 24 Sep 2026)
 
 Pink Accounting is one business with two service lines. This site is the
-trades line, "Service Profit, a Pink Accounting service". The hospitality line
+technical service line, "Service Profit, a Pink Accounting service". The hospitality line
 is pinktax.com.au.
 
 `identity.json` holds the name, address, phone, hours, Google profile and the

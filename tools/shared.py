@@ -46,14 +46,15 @@ GTAG = "GT-WVXQ29L2"
 # Firm Meta pixel is not in any live source. Leave blank until Events Manager issues an ID.
 META_PIXEL = ""
 
-# Where the enquiry forms post. Changing these three lines is the whole job of
-# moving off the third-party US relay onto a first-party endpoint (a Power
-# Automate "when an HTTP request is received" flow inside the Pink tenant, for
-# example). The CSP, both form actions and the ajax path in nav.js all derive
-# from here, so nothing is left pointing at the old host.
+# Where the enquiry forms post. The CSP, both form actions and the ajax path
+# in nav.js all derive from here. Growth intake is hello@ (identity.json).
+# FormSubmit will not deliver to a new address until the mailbox owner opens
+# the confirmation email FormSubmit sends and clicks the activation link.
+# Do not submit the form to trigger that email.
 FORM_ORIGIN = "https://formsubmit.co"
-FORM_ENDPOINT = f"{FORM_ORIGIN}/admin@pinktax.com.au"
-FORM_AJAX_ENDPOINT = f"{FORM_ORIGIN}/ajax/admin@pinktax.com.au"
+FORM_EMAIL = ID["office"]["email"]
+FORM_ENDPOINT = f"{FORM_ORIGIN}/{FORM_EMAIL}"
+FORM_AJAX_ENDPOINT = f"{FORM_ORIGIN}/ajax/{FORM_EMAIL}"
 
 CSP = (
     "default-src 'self'; "
@@ -129,13 +130,28 @@ def jsonld(obj):
     return f'  <script type="application/ld+json">\n  {payload}\n  </script>\n'
 
 
+def _same_as():
+    """Profiles this repo can actually point at. X is not in identity.json,
+    so it is not invented here."""
+    instagram = [
+        p["url"]
+        for p in ID["service_lines"]["hospitality"]["profiles"]
+        if p.get("name") == "Instagram" and p.get("url")
+    ]
+    return [GBP, FB, LI, *instagram]
+
+
 def business_node():
     """The one firm. Same @id as pinktax.com.au, so Google sees one business
-    with two service lines, not two businesses at Shop 15A."""
+    with two service lines, not two businesses at Shop 15A.
+
+    AccountingService is already a LocalBusiness subtype. Both types are
+    named on this node so a second address-bearing business is not created.
+    """
     o = ID["office"]
     return {
         "@context": "https://schema.org",
-        "@type": ID["schema"]["type"],
+        "@type": [ID["schema"]["type"], "LocalBusiness"],
         "@id": ID["schema"]["organization_id"],
         "name": ID["public_name"],
         "legalName": ID["legal"]["entity"],
@@ -154,7 +170,12 @@ def business_node():
         "founder": {"@type": "Person", "name": "Huong Bui"},
         "taxID": ID["legal"]["abn"].replace(" ", ""),
         "identifier": ID["legal"]["tax_agent_number"],
-        "sameAs": [GBP],
+        "sameAs": _same_as(),
+        "areaServed": [
+            {"@type": "City", "name": "Brisbane"},
+            {"@type": "AdministrativeArea", "name": "South East Queensland"},
+            {"@type": "State", "name": "Queensland"},
+        ],
         "department": [service_profit_node()],
     }
 
@@ -183,7 +204,7 @@ def service_profit_node():
         "priceRange": "$$",
         "sameAs": [FB, LI],
         "knowsAbout": [
-            "HVAC accounting",
+            "air conditioning accounting",
             "air conditioning accountant",
             "electrical contractors",
             "electrician accountant",
@@ -204,16 +225,16 @@ def service_profit_node():
             "@type": "OfferCatalog",
             "name": "Service Profit plans",
             "itemListElement": [
+                {"@type": "Offer", "name": "Compliance Foundations", "price": "550.00", "priceCurrency": "AUD", "url": f"{ORIGIN}/pricing.html#level-compliance"},
                 {"@type": "Offer", "name": "Job Profit", "price": "1650.00", "priceCurrency": "AUD", "url": f"{ORIGIN}/pricing.html#level-job"},
-                {"@type": "Offer", "name": "Weekly Visibility", "price": "1950.00", "priceCurrency": "AUD", "url": f"{ORIGIN}/pricing.html#level-weekly"},
                 {"@type": "Offer", "name": "Ready to Scale", "price": "3500.00", "priceCurrency": "AUD", "url": f"{ORIGIN}/pricing.html#level-scale"},
-                {"@type": "Offer", "name": "Compliance", "price": "550.00", "priceCurrency": "AUD", "url": f"{ORIGIN}/pricing.html#level-compliance"},
             ],
         },
         "areaServed": [
             {"@type": "Place", "name": "Brendale"},
             {"@type": "AdministrativeArea", "name": "Moreton Bay"},
             {"@type": "City", "name": "Brisbane"},
+            {"@type": "AdministrativeArea", "name": "South East Queensland"},
             {"@type": "State", "name": "Queensland"},
         ],
     }
@@ -228,7 +249,11 @@ def service_node(name, url, description):
         "description": description,
         # Named inline: the #business node is only on the home page.
         "provider": {"@type": "AccountingService", "@id": ID["schema"]["organization_id"], "name": ID["public_name"], "telephone": ID["office"]["phone_e164"], "address": postal_address()},
-        "areaServed": {"@type": "State", "name": "Queensland"},
+        "areaServed": [
+            {"@type": "City", "name": "Brisbane"},
+            {"@type": "AdministrativeArea", "name": "South East Queensland"},
+            {"@type": "State", "name": "Queensland"},
+        ],
         "serviceType": "Accounting",
     }
 
@@ -265,23 +290,9 @@ def website_node():
     }
 
 
-def person_node():
-    return {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Huong Bui",
-        "alternateName": "Pink",
-        "jobTitle": "Registered Tax Agent",
-        "worksFor": {"@id": ID["schema"]["organization_id"]},
-        "alumniOf": "Griffith University",
-        "identifier": "26284368",
-        "url": f"{ORIGIN}/why.html",
-    }
-
-
 # HB 24 Sep 2026: every service one click away from any page.
 SERVICE_MENU = (
-    ("/services/", "All services", "Everything we do for trade businesses"),
+    ("/services/", "All services", "Everything we do for technical service businesses"),
     ("/tax-agent-for-trades/", "Tax agent and tax planning", "Returns, planning before 30 June, FBT, TPAR"),
     ("/bas-and-gst-for-trades/", "BAS and GST", "Lodged by a registered tax agent"),
     ("/bookkeeping-and-xero-for-trades/", "Bookkeeping and Xero setup", "Bank reconciled, job software feeding Xero"),
@@ -294,7 +305,7 @@ def trust_line():
     """HB 24 Sep 2026: who we are, the price and the registration, under every hero button."""
     return (
         '      <p class="trust-line">Accountants, bookkeepers and tax agents. From $550 + GST a month; '
-        f'most trade files $1,650. Registered tax agent {ID["legal"]["tax_agent_number"]}, Brendale.</p>'
+        f'most technical service files $1,650. Registered tax agent {ID["legal"]["tax_agent_number"]}, Brendale.</p>'
     )
 
 
@@ -349,7 +360,7 @@ def footer():
       <div class="grid">
         <div>
           <img src="/assets/logo-white.png" alt="pink">
-          <p class="blurb">Service Profit is Pink Accounting’s line for HVAC, electrical and construction service businesses. Brendale. Brisbane. Queensland. Registered Tax Agent 26284368.</p>
+          <p class="blurb">Service Profit is Pink Accounting’s line for technical service businesses: air conditioning and refrigeration, electrical and construction services. Brendale. Brisbane. Queensland. Registered Tax Agent 26284368.</p>
         </div>
         <div>
           <h2>Explore</h2>
