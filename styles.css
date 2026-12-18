@@ -374,18 +374,6 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;letter-spac
 
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease, transform .5s ease}
 .reveal.is-in{opacity:1;transform:none}
-.sticky-book{
-  position:fixed;left:24px;right:24px;bottom:20px;z-index:900;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  background:#fff;border:1px solid var(--line);padding:10px 12px 10px 22px;
-  border-radius:var(--radius-btn);
-  box-shadow:var(--shadow-deep);
-  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);
-  transition:opacity .22s ease,transform .22s ease,visibility .22s ease;
-}
-.sticky-book.show{opacity:1;visibility:visible;pointer-events:auto;transform:none}
-.sticky-book span{font-size:.88rem;font-weight:650}
-.sticky-book .btn{padding:12px 18px;min-height:42px}
 .funnel a.card{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease}
 .funnel a.card:hover{transform:translateY(-4px);box-shadow:0 16px 28px -18px rgba(18,22,28,.28);border-color:var(--accent)}
 
@@ -407,7 +395,6 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;letter-spac
   .split-copy{padding:22px 20px 24px}
   .meet .shot{max-width:none}
   .meet .shot img{height:auto;aspect-ratio:4/5;max-height:480px;object-position:50% 18%}
-  .sticky-book{display:none !important}
   .feat{padding:22px 20px;gap:16px}
   .docket{position:static;width:auto;margin-top:14px}
   .stats{grid-template-columns:1fr}

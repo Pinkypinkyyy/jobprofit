@@ -521,14 +521,6 @@ def hour_waterfall():
 """
 
 
-def sticky():
-    return """  <div class="sticky-book" id="bookBar">
-    <span>Book 15 minutes. See if we can take the file.</span>
-    <a class="btn btn-primary" href="/book.html" data-event="sticky-book">Book a call</a>
-  </div>
-"""
-
-
 def hours_check():
     return """      <form class="hours-check" id="hoursCheck">
         <div class="fields">

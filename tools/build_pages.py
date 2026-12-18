@@ -21,7 +21,6 @@ from shared import (
     local_business_node,
     nav,
     service_node,
-    sticky,
     webp_srcset,
     website_node,
 )
@@ -525,7 +524,6 @@ def index():
       </div>
     </section>
   </main>
-{sticky()}
 {footer()}"""
     return h + body
 

@@ -1414,10 +1414,22 @@ def test_pricing_anchors_clear_the_fixed_navigation():
     assert ".feat.fprice,.tier.tprice,.scope.price,.scope-card.price{font-weight:650" in compact
     assert "font-size:14px;font-weight:650;color:var(--soft)" in compact
     js = (ROOT / "nav.js").read_text(encoding="utf-8")
-    assert "syncBookBar" in js and "IntersectionObserver" in js
-    assert "header, #pinkNav" in js
-    assert "MIN_RUN = 300" in js
     assert "revealMobilePlan" in js
+    assert "bookBar" not in js and "sticky-book" not in js and "syncBookBar" not in js
+
+
+def test_no_desktop_booking_bar():
+    """The floating booking bar is gone. Booking stays on the page buttons and the menu."""
+    html_pages = [p.read_text(encoding="utf-8") for p in ROOT.glob("*.html")]
+    html_pages += [p.read_text(encoding="utf-8") for p in ROOT.glob("*/*.html")]
+    for html in html_pages:
+        assert 'id="bookBar"' not in html
+        assert "sticky-book" not in html
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    assert "sticky-book" not in css
+    assert "bookBar" not in (ROOT / "nav.js").read_text(encoding="utf-8")
+    shared = (ROOT / "tools" / "shared.py").read_text(encoding="utf-8")
+    assert "def sticky(" not in shared and "bookBar" not in shared
 
 
 def test_homepage_faq_schema_and_llms_follow_jamies_pricing():
