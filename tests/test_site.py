@@ -1276,7 +1276,7 @@ def test_homepage_schema_names_both_business_types():
 
 def test_job_profit_has_no_extra_employee_charge_and_whatsapp_invite_stays():
     charge = (
-        "Payroll above five staff is $25 + GST per extra employee per month, "
+        "Payroll above 5 staff is $25 + GST per extra employee per month, "
         "unless you move up to the higher tier."
     )
     pricing = (ROOT / "pricing.html").read_text(encoding="utf-8")
@@ -1317,12 +1317,12 @@ def test_only_real_enquiries_count_as_leads():
 
 JAMIE_JOB_PAYROLL = "Books and pay, including payroll, with no extra-employee charge."
 JAMIE_SERVICE_SHORT = (
-    "Books and pay for up to five staff, financial statements, the business tax return, "
+    "Books and pay for up to 5 staff, financial statements, the business tax return, "
     "BAS and IAS, FBT, the ASIC annual review for one business entity, and up to two "
     "owners' individual tax returns, plus a monthly read on which clients and work made money."
 )
 JAMIE_EXTRA_EMPLOYEE = (
-    "Payroll above five staff is $25 + GST per extra employee per month, "
+    "Payroll above 5 staff is $25 + GST per extra employee per month, "
     "unless you move up to the higher tier."
 )
 JAMIE_BOOKKEEPING = (
@@ -1399,6 +1399,28 @@ def test_homepage_pricing_cards_follow_jamies_table():
     assert positions == sorted(positions)
     assert "/ month, from" not in section
     assert "$1,650<small> + GST/mo</small>" in job
+
+
+def test_service_protection_says_5_staff_and_shows_the_limit():
+    """Staff count is a numeral, and the $990 plan states the limit under the price."""
+    roots = [ROOT / "llms.txt", ROOT / "pricing.md"]
+    roots += list((ROOT / "tools").glob("*.py"))
+    roots += list(ROOT.glob("*.html"))
+    roots += list(ROOT.glob("*/*.html"))
+    for path in roots:
+        text = path.read_text(encoding="utf-8")
+        assert "five staff" not in text, path
+    index = (ROOT / "index.html").read_text(encoding="utf-8")
+    pricing = (ROOT / "pricing.html").read_text(encoding="utf-8")
+    home = index.split(">Service Protection</div>", 1)[1].split('<a class="tier"', 1)[0]
+    assert '<span class="staff-cap">Covers up to 5 staff</span>' in home
+    table = pricing.split(">Service Protection<", 1)[1].split("</tr>", 1)[0]
+    card = pricing.split('data-level="level-service"', 1)[1].split("</article>", 1)[0]
+    assert '<span class="staff-cap">Covers up to 5 staff</span>' in table
+    assert '<span class="staff-cap">Covers up to 5 staff</span>' in card
+    css = (ROOT / "styles.css").read_text(encoding="utf-8").replace(" ", "")
+    assert ".staff-cap{display:block;margin-top:4px;font-size:14px;font-weight:700" in css
+    assert "color:#2A2A2E" in css.split(".staff-cap{", 1)[1].split("}", 1)[0]
 
 
 def test_pricing_anchors_clear_the_fixed_navigation():
