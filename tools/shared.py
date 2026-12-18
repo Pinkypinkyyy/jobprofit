@@ -73,7 +73,8 @@ CSP = (
     # which rings the office. Localsearch confirmed the number to HB by phone
     # on 13 Oct 2026. ad.doubleclick.net and www.googleadservices.com are the
     # container's Google Ads calls (the second keeps the ad click id on ad visits).
-    "script-src 'self' https://www.googletagmanager.com https://connect.facebook.net https://trkcall.com; "
+    "script-src 'self' https://www.googletagmanager.com https://connect.facebook.net https://trkcall.com "
+    "'sha256-Dm5ekHE0OM1/9orgwTG7Kj8mXfCPPTr5lg/eaMU6prI='; "
     "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com "
     "https://analytics.google.com https://www.googletagmanager.com https://s.trkcall.com "
     "https://stats.g.doubleclick.net https://ad.doubleclick.net https://www.googleadservices.com https://www.google.com https://www.google.com.au "

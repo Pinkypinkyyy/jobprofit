@@ -28,10 +28,9 @@
   --shadow-deep:0 2px 4px rgba(14,14,18,.06), 0 28px 60px -28px rgba(14,14,18,.5);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-/* Fixed menu is 82px on desktop (80px bar plus a 2px border) and 60px on a phone.
-   Anchors clear it by about 16px. */
-html{scroll-behavior:smooth}
-#pricing,#job-profit,[id^="level-"]{scroll-margin-top:calc(var(--nav-h) + 18px)}
+/* One offset for every anchor, including phone cards that are scrolled into view.
+   Desktop menu is 82px, so 98px leaves about 16px. A phone menu is 60px, so 76px. */
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 18px)}
 body{
   font-family:var(--body);
   color:var(--ink);
@@ -378,14 +377,13 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;letter-spac
 .sticky-book{
   position:fixed;left:24px;right:24px;bottom:20px;z-index:900;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  background:rgba(255,255,255,.92);border:1px solid rgba(14,14,18,.08);padding:10px 12px 10px 22px;
-  border-radius:var(--radius-btn);backdrop-filter:blur(16px);
+  background:#fff;border:1px solid var(--line);padding:10px 12px 10px 22px;
+  border-radius:var(--radius-btn);
   box-shadow:var(--shadow-deep);
   opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);
-  transition:opacity .28s ease,transform .28s ease,visibility .28s ease;
+  transition:opacity .22s ease,transform .22s ease,visibility .22s ease;
 }
 .sticky-book.show{opacity:1;visibility:visible;pointer-events:auto;transform:none}
-.sticky-book:not(.show){transition:none}
 .sticky-book span{font-size:.88rem;font-weight:650}
 .sticky-book .btn{padding:12px 18px;min-height:42px}
 .funnel a.card{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease}

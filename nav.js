@@ -105,71 +105,134 @@
 
   var bar = document.getElementById("bookBar");
   if (bar && "IntersectionObserver" in window) {
-    var BAND = 120;
-    function watchNodes() {
+    var MIN_RUN = 300;
+    var showRanges = [];
+    function contentNodes() {
       var nodes = [];
-      document.querySelectorAll("#pricing, footer.foot, a[href='/book.html'], a[href^='/book.html?'], .fcta, .fprice, .tprice, .price, h1, h2, h3, .fnote").forEach(function (el) {
+      document.querySelectorAll("p, li, h1, h2, h3, h4, a, button, details, .card, .tier, .feat, #pricing, footer.foot").forEach(function (el) {
         if (bar.contains(el)) return;
-        if (el.closest && el.closest("header, #pinkNav")) return;
+        if (el.closest && el.closest("header, #pinkNav, #bookBar")) return;
         nodes.push(el);
       });
       return nodes;
     }
-    var blockers = watchNodes();
-    var watcher = null;
-    function armWatcher() {
-      if (watcher) watcher.disconnect();
-      var clip = Math.max(0, window.innerHeight - BAND);
-      watcher = new IntersectionObserver(function () { syncBookBar(); }, {
-        root: null,
-        rootMargin: "-" + clip + "px 0px 0px 0px",
-        threshold: 0
+    function mergeIntervals(list) {
+      if (!list.length) return [];
+      list.sort(function (a, b) { return a[0] - b[0]; });
+      var out = [list[0].slice()];
+      for (var i = 1; i < list.length; i++) {
+        var last = out[out.length - 1];
+        if (list[i][0] <= last[1]) last[1] = Math.max(last[1], list[i][1]);
+        else out.push(list[i].slice());
+      }
+      return out;
+    }
+    // The resting bar sits 10px lower (translateY) than the shown bar.
+    // Off-screen .reveal nodes sit 18px lower until they animate in.
+    function shownBarBox() {
+      var r = bar.getBoundingClientRect();
+      var lift = bar.classList.contains("show") ? 0 : 10;
+      return { top: r.top - lift, bottom: r.bottom - lift, left: r.left, right: r.right, height: r.height };
+    }
+    function buildShowRanges() {
+      if (window.innerWidth <= 940) { showRanges = []; bar.dataset.showRanges = ""; return; }
+      var b = shownBarBox();
+      if (b.height < 1) { showRanges = []; return; }
+      var y0 = window.scrollY || 0;
+      var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      var blocked = [];
+      contentNodes().forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) return;
+        var drop = el.classList.contains("reveal") && !el.classList.contains("is-in") ? 18 : 0;
+        var docTop = r.top + y0 - drop;
+        var docBottom = r.bottom + y0 - drop;
+        var start = docTop - b.bottom - 24;
+        var end = docBottom - b.top + 24;
+        if (end > 520 && start < max) blocked.push([Math.max(520, start), Math.min(max, end)]);
       });
-      blockers.forEach(function (el) { watcher.observe(el); });
+      blocked = mergeIntervals(blocked);
+      var cursor = 520;
+      var clear = [];
+      blocked.forEach(function (iv) {
+        if (iv[0] > cursor) clear.push([cursor, iv[0]]);
+        cursor = Math.max(cursor, iv[1]);
+      });
+      if (cursor < max) clear.push([cursor, max]);
+      var longOnes = clear.filter(function (iv) { return iv[1] - iv[0] >= MIN_RUN; });
+      longOnes.sort(function (a, c) { return (c[1] - c[0]) - (a[1] - a[0]); });
+      showRanges = longOnes.slice(0, 3);
+      showRanges.sort(function (a, c) { return a[0] - c[0]; });
+      bar.dataset.showRanges = showRanges.map(function (iv) { return Math.round(iv[0]) + "-" + Math.round(iv[1]); }).join(",");
     }
-    function inBarBand(el) {
-      if (!el || bar.contains(el)) return false;
-      if (el.closest && el.closest("header, #pinkNav")) return false;
-      var r = el.getBoundingClientRect();
-      if (r.width < 1 || r.height < 1) return false;
-      var b = bar.getBoundingClientRect();
-      if (b.height < 1) return false;
-      var top = b.top - 8;
-      return !(r.bottom <= top || r.top >= b.bottom || r.right <= b.left || r.left >= b.right);
+    function rangeHolds(y) {
+      for (var i = 0; i < showRanges.length; i++) {
+        if (y >= showRanges[i][0] && y < showRanges[i][1]) return true;
+      }
+      return false;
     }
+    function contentInBar() {
+      var b = shownBarBox();
+      var nodes = contentNodes();
+      for (var i = 0; i < nodes.length; i++) {
+        var r = nodes[i].getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) continue;
+        if (!(r.bottom <= b.top + 1 || r.top >= b.bottom - 1 || r.right <= b.left || r.left >= b.right)) return true;
+      }
+      return false;
+    }
+    var watcher = new IntersectionObserver(function () { syncBookBar(); }, { threshold: 0 });
+    contentNodes().forEach(function (el) { watcher.observe(el); });
     function syncBookBar() {
       if (window.innerWidth <= 940) {
         bar.classList.remove("show");
         return;
       }
-      var blocked = false;
-      for (var i = 0; i < blockers.length; i++) {
-        if (inBarBand(blockers[i])) blocked = true;
-      }
       var y = window.scrollY || 0;
-      bar.classList.toggle("show", !blocked && y > 520);
+      var want = rangeHolds(y) && !contentInBar();
+      if (want) bar.classList.add("show");
+      else bar.classList.remove("show");
     }
-    armWatcher();
+    buildShowRanges();
     window.addEventListener("scroll", syncBookBar, { passive: true });
     window.addEventListener("resize", function () {
-      armWatcher();
+      buildShowRanges();
+      syncBookBar();
+    });
+    window.addEventListener("load", function () {
+      buildShowRanges();
       syncBookBar();
     });
     syncBookBar();
   }
 
-  function revealMobilePlan() {
-    if (!window.matchMedia("(max-width: 640px)").matches) return;
-    var id = (location.hash || "").replace(/^#/, "");
-    if (id.indexOf("level-") !== 0) return;
-    var target = id === "level-job"
-      ? document.getElementById("job-profit")
-      : document.querySelector('[data-level="' + id + '"]');
-    if (target) target.scrollIntoView({ block: "start" });
+  function docTop(el) {
+    var y = 0;
+    var node = el;
+    while (node) {
+      y += node.offsetTop || 0;
+      node = node.offsetParent;
+    }
+    return y;
   }
-  window.addEventListener("hashchange", revealMobilePlan);
-  window.addEventListener("load", revealMobilePlan);
-  revealMobilePlan();
+  function revealMobilePlan() {
+    var id = (location.hash || "").replace(/^#/, "");
+    if (!id) return;
+    var narrow = window.matchMedia("(max-width: 640px)").matches;
+    var target = null;
+    if (id === "job-profit" || id === "level-job") target = document.getElementById("job-profit");
+    else if (id.indexOf("level-") === 0) {
+      target = narrow ? document.querySelector('[data-level="' + id + '"]') : document.getElementById(id);
+    }
+    if (!target) return;
+    var nav = document.getElementById("pinkNav");
+    var navH = nav ? nav.getBoundingClientRect().height : 60;
+    var y = docTop(target) - (navH + 16);
+    window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
+  }
+  window.addEventListener("hashchange", function () { requestAnimationFrame(revealMobilePlan); });
+  window.addEventListener("load", function () { requestAnimationFrame(revealMobilePlan); });
+  requestAnimationFrame(revealMobilePlan);
 
   document.querySelectorAll("[data-event]").forEach(function (el) {
     el.addEventListener("click", function () {
