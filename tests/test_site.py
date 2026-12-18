@@ -67,7 +67,7 @@ def test_pricing_page_exists():
         assert plan in text
     assert "1,950" in text
     assert "$990" in text
-    assert "no extra-employee " + "charge" not in text
+    assert "no extra-employee charge" in text
     assert "Includes Weekly Visibility" in text
     assert "What is in Job Profit?" in text
     assert "FAQPage" in text
@@ -1262,7 +1262,7 @@ def test_five_plan_table_is_on_the_pages_that_list_plans():
         assert "Service Protection" in text, rel
         assert "1,950" in text, rel
     payroll = (ROOT / "payroll-for-trades" / "index.html").read_text(encoding="utf-8")
-    assert "no extra-employee " + "charge" not in payroll
+    assert "no extra-employee charge" in payroll
     assert "On Service Protection" in payroll
 
 
@@ -1280,10 +1280,10 @@ def test_job_profit_has_no_extra_employee_charge_and_whatsapp_invite_stays():
         "unless you move up to the higher tier."
     )
     pricing = (ROOT / "pricing.html").read_text(encoding="utf-8")
-    assert "no extra-employee " + "charge" not in pricing
+    assert "no extra-employee charge" in pricing
     table = pricing.split("<table", 1)[1].split("</table>", 1)[0]
     job = table.split(">Job Profit<", 1)[1].split(">Weekly Visibility<", 1)[0]
-    assert "no extra-employee " + "charge" not in job
+    assert "no extra-employee charge" in job
     assert "$25" not in job
     service = table.split(">Service Protection<", 1)[1]
     assert charge in service
@@ -1315,7 +1315,7 @@ def test_only_real_enquiries_count_as_leads():
     assert 'String(json.success) === "false"' in js
 
 
-JAMIE_JOB_PAYROLL = "Books and pay, including payroll."
+JAMIE_JOB_PAYROLL = "Books and pay, including payroll, with no extra-employee charge."
 JAMIE_SERVICE_SHORT = (
     "Books and pay for up to 5 staff, financial statements, the business tax return, "
     "BAS and IAS, FBT, the ASIC annual review for one business entity, and up to two "
@@ -1331,7 +1331,7 @@ JAMIE_BOOKKEEPING = (
 # Full rows stay on the pricing page. Homepage cards must not grow to match them.
 JAMIE_JOB_ROW = (
     "Billed hours vs quoted hours. Cash that is yours vs GST, PAYG, super, wages. "
-    "FBT watched in the file. Books and pay, including payroll. "
+    "FBT watched in the file. Books and pay, including payroll, with no extra-employee charge. "
     "Financial statements, the business tax return, BAS and GST, the ASIC annual review for one "
     "business entity, and up to two owners' individual tax returns."
 )
@@ -1371,11 +1371,13 @@ def test_homepage_pricing_cards_follow_jamies_table():
     service = tiers.split(">Service Protection</div>", 1)[1]
 
     assert "Includes Job Profit. Snapshot while the job is still on site." in weekly
+    assert "No extra-employee charge." not in weekly
     assert "Open-ended project work unless scoped." not in weekly
     assert "$1,950<small> + GST/mo</small>" in weekly
     assert "GST / month" not in weekly
 
     assert "Includes Weekly Visibility. Written forecast: hire, draw, hold. Application only." in scale
+    assert "No extra-employee charge." not in scale
     assert "Unlimited work." not in scale
     assert "from $3,500<small> + GST/mo</small>" in scale
     assert "/ month, from" not in scale
@@ -1483,7 +1485,8 @@ def test_homepage_faq_schema_and_llms_follow_jamies_pricing():
     assert "We review the plan once you reach 10 to 15 staff." in by_name["Service Protection"]["description"]
     assert "BAS and IAS" in by_name["Compliance"]["description"]
     assert "Includes Job Profit. Snapshot while the job is still on site." in by_name["Weekly Visibility"]["description"]
-    assert "No extra-employee " + "charge." not in by_name["Ready to Scale"]["description"]
+    assert "No extra-employee charge." not in by_name["Weekly Visibility"]["description"]
+    assert "No extra-employee charge." not in by_name["Ready to Scale"]["description"]
     assert "Application only." in by_name["Ready to Scale"]["description"]
     assert by_name["Ready to Scale"]["price"] == "3500.00"
 
@@ -1505,7 +1508,9 @@ def test_homepage_faq_schema_and_llms_follow_jamies_pricing():
     assert "from $3,500 + GST/mo" in table
     assert "/ month, from" not in page
     assert "$3,500 + GST/mo, from" not in page
-    assert "No extra-employee " + "charge." not in table.split(">Weekly Visibility<", 1)[1].split(">Ready to Scale<", 1)[0]
+    assert "No extra-employee charge." not in table.split(">Weekly Visibility<", 1)[1].split(">Ready to Scale<", 1)[0]
+    assert "No extra-employee charge." not in table.split(">Ready to Scale<", 1)[1].split(">Compliance<", 1)[0]
+    assert "Books and pay, including payroll, with no extra-employee charge." in page
     assert "We review the plan once you reach 10 to 15 staff." in service_row
     for anchor in ("level-job", "level-weekly", "level-scale", "level-compliance", "level-service"):
         assert f'id="{anchor}"' in table

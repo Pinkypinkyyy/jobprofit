@@ -93,15 +93,15 @@ SYSTEM_FAQ = [
 PRICING_FAQ = [
     (
         "What is in Job Profit?",
-        "Bookkeeping and data entry handled, pay runs and payroll, billed hours versus quoted hours each week, cash that is yours versus GST, PAYG, super and wages, FBT watched in the file, and financial statements, the business tax return, BAS and GST, the ASIC annual review for one business entity, and up to two owners' individual tax returns, as written in the letter.",
+        "Bookkeeping and data entry handled, pay runs and payroll, with no extra-employee charge, billed hours versus quoted hours each week, cash that is yours versus GST, PAYG, super and wages, FBT watched in the file, and financial statements, the business tax return, BAS and GST, the ASIC annual review for one business entity, and up to two owners' individual tax returns, as written in the letter.",
     ),
     (
         "What is not included?",
-        "A monthly meeting, unlimited work (ask us anything; bigger jobs are quoted first), and a published savings figure. ATO audits, reviews and amendments are quoted as needed. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start. Xero subscription is yours. Payroll is included.",
+        "A monthly meeting, unlimited work (ask us anything; bigger jobs are quoted first), and a published savings figure. ATO audits, reviews and amendments are quoted as needed. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start. Xero subscription is yours. Payroll is included, with no extra-employee charge.",
     ),
     (
         "Do the higher plans include Job Profit?",
-        "Weekly Visibility includes Job Profit, including payroll. Ready to Scale includes Weekly Visibility. Compliance does not include the job-and-cash look, and owners' individual tax returns are quoted separately on that plan.",
+        "Weekly Visibility includes Job Profit, including payroll with no extra-employee charge. Ready to Scale includes Weekly Visibility. Compliance does not include the job-and-cash look, and owners' individual tax returns are quoted separately on that plan.",
     ),
     (
         "Is bookkeeping a plan?",
@@ -261,7 +261,7 @@ HOME_FAQ = [
     ),
     (
         "What is in Job Profit?",
-        "Billed hours against quoted hours. Cash that is yours once GST, PAYG, super and wages are set aside. Books and pay, including payroll. Tax and BAS held, and FBT watched in the file, for one business entity, as written in the letter.",
+        "Billed hours against quoted hours. Cash that is yours once GST, PAYG, super and wages are set aside. Books and pay, including payroll, with no extra-employee charge. Tax and BAS held, and FBT watched in the file, for one business entity, as written in the letter.",
     ),
     (
         "What is in Service Protection?",
@@ -419,7 +419,7 @@ def index():
             <h3>Job Profit</h3>
             <div class="fprice">$1,650<small> + GST/mo</small></div>
 
-            <p class="fdesc">Billed hours versus quoted hours. Books and pay, including payroll. How much of the bank is actually yours. Tax and BAS held.</p>
+            <p class="fdesc">Billed hours versus quoted hours. Books and pay, including payroll, with no extra-employee charge. How much of the bank is actually yours. Tax and BAS held.</p>
             <div class="fcta"><a class="btn btn-primary" href="/book.html" data-event="pricing-book">Book a 15-minute call</a></div>
             <div class="fnote">If the file is in order each month and you only need the returns, that is Compliance at $550 + GST a month.</div>
           </div>
@@ -648,11 +648,11 @@ def pricing():
             <h2>Job Profit</h2>
             <div class="fprice">$1,650<small> + GST/mo</small></div>
 
-            <p class="fdesc">Billed hours versus quoted hours. Books and pay, including payroll. How much of the bank is actually yours.</p>
+            <p class="fdesc">Billed hours versus quoted hours. Books and pay, including payroll, with no extra-employee charge. How much of the bank is actually yours.</p>
             <div class="fcta"><a class="btn btn-primary" href="/book.html" data-event="pricing-job">Book a 15-minute call</a></div>
           </div>
           <ul>
-            <li><b>In:</b> billed hours vs quoted hours each week; cash that is yours vs GST, PAYG, super, wages; FBT watched in the file; books and pay, including payroll; financial statements, the business tax return, BAS and GST, the ASIC annual review for one business entity, and up to two owners' individual tax returns</li>
+            <li><b>In:</b> billed hours vs quoted hours each week; cash that is yours vs GST, PAYG, super, wages; FBT watched in the file; books and pay, including payroll, with no extra-employee charge; financial statements, the business tax return, BAS and GST, the ASIC annual review for one business entity, and up to two owners' individual tax returns</li>
             <li><b>Out:</b> a monthly meeting, unlimited work (ask anything; bigger jobs are quoted first), a published savings figure. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start</li>
           </ul>
         </div>
@@ -665,7 +665,7 @@ def pricing():
               <tr class="pop" id="level-job">
                 <td><strong>Job Profit</strong></td>
                 <td class="price">$1,650 + GST/mo</td>
-                <td>Billed hours vs quoted hours. Cash that is yours vs GST, PAYG, super, wages. FBT watched in the file. Books and pay, including payroll. Financial statements, the business tax return, BAS and GST, the ASIC annual review for one business entity, and up to two owners' individual tax returns.</td>
+                <td>Billed hours vs quoted hours. Cash that is yours vs GST, PAYG, super, wages. FBT watched in the file. Books and pay, including payroll, with no extra-employee charge. Financial statements, the business tax return, BAS and GST, the ASIC annual review for one business entity, and up to two owners' individual tax returns.</td>
                 <td>A monthly meeting. Unlimited work: ask anything, bigger jobs are quoted first. A published savings figure. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start.</td>
               </tr>
               <tr id="level-weekly">
@@ -697,7 +697,7 @@ def pricing():
         </div>
         <p class="table-hint">Swipe sideways for every column.</p>
         <div class="scope-cards">
-          <article class="scope-card is-job-repeat" data-level="level-job"><h2>Job Profit</h2><div class="price">$1,650 + GST/mo</div><p><b>In:</b> billed hours vs quoted hours, cash that is yours, FBT watched, financial statements, the business tax return, BAS and GST, the ASIC annual review for one business entity, and up to two owners' individual tax returns. Books and pay, including payroll.</p><p><b>Out:</b> a monthly meeting, a published savings figure. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start.</p></article>
+          <article class="scope-card is-job-repeat" data-level="level-job"><h2>Job Profit</h2><div class="price">$1,650 + GST/mo</div><p><b>In:</b> billed hours vs quoted hours, cash that is yours, FBT watched, financial statements, the business tax return, BAS and GST, the ASIC annual review for one business entity, and up to two owners' individual tax returns. Books and pay, including payroll, with no extra-employee charge.</p><p><b>Out:</b> a monthly meeting, a published savings figure. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start.</p></article>
           <article class="scope-card" data-level="level-weekly"><h2>Weekly Visibility</h2><div class="price">$1,950 + GST/mo</div><p><b>In:</b> Includes Job Profit. Snapshot while the job is still on site.</p><p><b>Out:</b> open-ended project work unless scoped.</p></article>
           <article class="scope-card" data-level="level-scale"><h2>Ready to Scale</h2><div class="price">from $3,500 + GST/mo</div><p><b>In:</b> Includes Weekly Visibility. Written forecast: hire, draw, hold. Application only.</p><p><b>Out:</b> a guaranteed result. Unlimited work.</p></article>
           <article class="scope-card" data-level="level-compliance"><h2>Compliance</h2><div class="price">$550 + GST/mo</div><p><b>In:</b> financial statements, the business tax return, BAS and IAS, and the ASIC annual review, for one business entity, from a file already in order. Owners' individual tax returns are quoted separately. We are the registered tax agent.</p><p><b>Out:</b> job-and-cash look, WhatsApp, catch-up, unlimited advisory. Need bookkeeping too? Move to Service Protection or Margin Protection at $990.</p></article>
@@ -1074,7 +1074,7 @@ LLMS_TXT = f"""# Service Profit
 
 Pink Accounting & Tax Solutions Pty Ltd is the firm. Service Profit is what we do for those trades. Not a separate company. Not hospitality. Hospitality sits on https://pinktax.com.au/.
 
-Job Profit is $1,650 + GST/mo for most trade files. Books and pay, including payroll. Weekly Visibility is $1,950 + GST/mo and includes Job Profit, plus a snapshot while the job is still on site. Ready to Scale is from $3,500 + GST/mo, application only. Compliance is $550 + GST/mo. Need bookkeeping too? Move to Service Protection or Margin Protection at $990. Service Protection is $990 + GST/mo. Payroll above 5 staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff. The letter is the quote. Book 15 minutes: https://www.serviceprofit.com.au/book.html
+Job Profit is $1,650 + GST/mo for most trade files. Books and pay, including payroll, with no extra-employee charge. Weekly Visibility is $1,950 + GST/mo and includes Job Profit, plus a snapshot while the job is still on site. Ready to Scale is from $3,500 + GST/mo, application only. Compliance is $550 + GST/mo. Need bookkeeping too? Move to Service Protection or Margin Protection at $990. Service Protection is $990 + GST/mo. Payroll above 5 staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff. The letter is the quote. Book 15 minutes: https://www.serviceprofit.com.au/book.html
 
 ## Offer
 
@@ -1129,7 +1129,7 @@ Human page: https://www.serviceprofit.com.au/pricing.html
 ## Job Profit
 
 - Fee: $1,650 + GST / month
-- In: Billed hours vs quoted hours. Cash that is yours vs GST, PAYG, super, wages. FBT watched in the file. Books and pay, including payroll. Financial statements, the business tax return, BAS and GST, the ASIC annual review for one business entity, and up to two owners' individual tax returns.
+- In: Billed hours vs quoted hours. Cash that is yours vs GST, PAYG, super, wages. FBT watched in the file. Books and pay, including payroll, with no extra-employee charge. Financial statements, the business tax return, BAS and GST, the ASIC annual review for one business entity, and up to two owners' individual tax returns.
 - Out: A monthly meeting. Unlimited work: ask anything, bigger jobs are quoted first. A published savings figure. Extra entities, and catch-up or very messy, high-volume files, are quoted once at the start.
 
 ## Weekly Visibility

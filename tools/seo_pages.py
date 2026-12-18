@@ -564,7 +564,7 @@ def services():
         [
             (
                 "Do I have to take all of these?",
-                "No. Compliance at $550 + GST a month covers one entity's financial statements, business tax return, BAS and IAS, and the ASIC annual review, from a file already in order. Owners' individual tax returns are quoted separately. Job Profit adds the job and cash look, with books and pay handled. Need bookkeeping too? Move to Service Protection or Margin Protection at $990.",
+                "No. Compliance at $550 + GST a month covers one entity's financial statements, business tax return, BAS and IAS, and the ASIC annual review, from a file already in order. Owners' individual tax returns are quoted separately. Job Profit adds the job and cash look, with books and pay handled and no extra-employee charge. Need bookkeeping too? Move to Service Protection or Margin Protection at $990.",
             ),
             NOT_PERSONAL,
         ],
@@ -648,7 +648,7 @@ def payroll():
         <h2>Apprentices, staff and subcontractors</h2>
         <p>An apprentice costs more than the hourly rate, and a subcontractor who works like staff can bring super and payroll obligations with them. We show the true cost in the file. Award rates and contracts come from Fair Work, not from us. The Fair Work Ombudsman's pay calculator is the place to check a rate. <a href="/can-i-afford-another-technician/">Can I afford another technician?</a></p>
         <h2>How payroll is priced</h2>
-        <p>On Service Protection, payroll for up to 5 staff sits inside the plan. Payroll above 5 staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff. Job Profit, Weekly Visibility and Ready to Scale include payroll.</p>""",
+        <p>On Service Protection, payroll for up to 5 staff sits inside the plan. Payroll above 5 staff is $25 + GST per extra employee per month, unless you move up to the higher tier. We review the plan once you reach 10 to 15 staff. Job Profit, Weekly Visibility and Ready to Scale include payroll with no extra-employee charge.</p>""",
         [
             (
                 "Do you use Xero Payroll?",
