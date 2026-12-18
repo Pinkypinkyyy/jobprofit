@@ -28,9 +28,8 @@
   --shadow-deep:0 2px 4px rgba(14,14,18,.06), 0 28px 60px -28px rgba(14,14,18,.5);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-/* Fixed menu is 82px on desktop and 60px under 640px. Anchors land below it.
-   scroll-padding-bottom clears the desktop booking bar (about 84px plus a gap). */
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 18px);scroll-padding-bottom:120px}
+/* Fixed menu is 82px on desktop and 60px under 640px. Anchors land below it. */
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 18px)}
 body{
   font-family:var(--body);
   color:var(--ink);
@@ -233,8 +232,9 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;letter-spac
 }
 .feat .badge{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .feat h3{font-size:1.7rem;margin:10px 0 0}
-.feat .fprice{font-size:2.2rem;margin:8px 0 0;font-variant-numeric:tabular-nums}
-.feat .fprice small{font-size:.8rem;color:var(--muted);font-weight:400;font-family:var(--body)}
+.feat .fprice,.tier .tprice,.scope .price,.scope-card .price{font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.feat .fprice{font-size:2.2rem;margin:8px 0 0}
+.feat .fprice small,.tier .tprice small,.scope .price small,.scope-card .price small{font-size:14px;font-weight:650;color:var(--soft);font-family:var(--body)}
 .fyear{font-size:.95rem;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
 .addon{margin-top:28px;background:#fff;border:1px dashed var(--line);padding:20px 24px;border-radius:var(--radius)}
 .addon h3{font-size:1.15rem}
@@ -250,17 +250,21 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;letter-spac
 .feat li:first-child{border-top:0}
 .feat li b{color:var(--ink)}
 .psub{color:var(--soft);margin:32px auto 0;max-width:44em}
-.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:28px}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;align-items:stretch}
 .tier{
-  display:block;background:#fff;border:1px solid var(--line);padding:24px;color:inherit;border-radius:var(--radius);
+  display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--line);padding:24px;color:inherit;border-radius:var(--radius);
   box-shadow:0 12px 28px -22px rgba(18,22,28,.3);
   transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
 .tier:hover{transform:translateY(-4px);border-color:var(--ink);box-shadow:0 16px 28px -18px rgba(14,14,18,.28)}
 .tier .tname{font-weight:650}
-.tier .tprice{font-size:1.5rem;margin:10px 0 2px;font-variant-numeric:tabular-nums}
-.tier .tprice small{font-size:.72rem;color:var(--muted)}
-.tier p{font-size:.9rem;color:var(--soft);margin-top:8px}
+.tier .tprice{font-size:1.5rem;margin:10px 0 2px}
+.tier p{font-size:.9rem;color:var(--soft);margin-top:8px;margin-bottom:0}
+.tier::after{
+  content:"";display:block;width:10px;height:10px;margin-top:auto;margin-left:2px;
+  border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg);
+  flex:0 0 auto;
+}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
 .stepc{background:#fff;border:1px solid var(--line);padding:24px;border-radius:var(--radius)}
@@ -310,16 +314,9 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;letter-spac
 .scope .price{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:650}
 .scope .pop td{background:var(--paper-2)}
 .scope-cards{display:none;margin-top:28px}
-/* Desktop keeps the table. A #level-* link still has to reveal the card that
-   carries that id, because the table row is display:none on a phone. */
-@media(min-width:641px){
-  .scope-cards:has(:target){display:block}
-  .scope-cards:has(:target) .scope-card{display:none}
-  .scope-cards:has(:target) .scope-card:target{display:block}
-}
 .scope-card{background:#fff;border:1px solid var(--line);padding:20px;margin-bottom:12px;border-radius:var(--radius)}
 .scope-card h3{font-size:1.15rem}
-.scope-card .price{font-weight:650;margin:8px 0}
+.scope-card .price{margin:8px 0;font-size:1.35rem}
 .scope-card p{color:var(--soft);font-size:.92rem;margin-top:8px}
 .scope-card b{color:var(--ink)}
 
@@ -382,16 +379,14 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;letter-spac
 .reveal.is-in{opacity:1;transform:none}
 .sticky-book{
   position:fixed;left:24px;right:24px;bottom:20px;z-index:900;
-  display:none;align-items:center;justify-content:space-between;gap:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
   background:rgba(255,255,255,.92);border:1px solid rgba(14,14,18,.08);padding:10px 12px 10px 22px;
   border-radius:var(--radius-btn);backdrop-filter:blur(16px);
   box-shadow:var(--shadow-deep);
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);
+  transition:opacity .28s ease,transform .28s ease,visibility .28s ease;
 }
-.sticky-book.show{display:flex}
-@media(min-width:941px){
-  /* Room to scroll every call-to-action fully above the fixed booking bar. */
-  body{padding-bottom:120px}
-}
+.sticky-book.show{opacity:1;visibility:visible;pointer-events:auto;transform:none}
 .sticky-book span{font-size:.88rem;font-weight:650}
 .sticky-book .btn{padding:12px 18px;min-height:42px}
 .funnel a.card{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease}
@@ -446,6 +441,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;letter-spac
   .mosaic{display:none}
   .scope,.table-scroll,.table-hint{display:none}
   .scope-cards{display:block}
+  .scope-card.is-job-repeat{display:none}
   .foot{padding:40px 0 28px}
   .foot .grid{gap:24px}
 }

@@ -1406,8 +1406,14 @@ def test_pricing_anchors_clear_the_fixed_navigation():
     css = (ROOT / "styles.css").read_text(encoding="utf-8")
     compact = css.replace(" ", "").replace("\n", "")
     assert "scroll-padding-top:calc(var(--nav-h)" in compact
-    assert "scroll-padding-bottom:120px" in compact
-    assert ".scope-cards:has(:target){display:block}" in compact
+    assert "scroll-padding-bottom:120px" not in compact
+    assert "padding-bottom:120px" not in compact
+    assert ".scope-cards:has(:target)" not in compact
+    assert ".feat.fprice,.tier.tprice,.scope.price,.scope-card.price{font-weight:650" in compact
+    assert "font-size:14px;font-weight:650;color:var(--soft)" in compact
+    js = (ROOT / "nav.js").read_text(encoding="utf-8")
+    assert "syncBookBar" in js and "IntersectionObserver" in js
+    assert "revealMobilePlan" in js
 
 
 def test_homepage_faq_schema_and_llms_follow_jamies_pricing():
@@ -1463,8 +1469,10 @@ def test_homepage_faq_schema_and_llms_follow_jamies_pricing():
     assert "No extra-employee charge." in table.split(">Weekly Visibility<", 1)[1].split(">Ready to Scale<", 1)[0]
     assert "We review the plan once you reach 10 to 15 staff." in service_row
     for anchor in ("level-job", "level-weekly", "level-scale", "level-compliance", "level-service"):
-        assert f'id="{anchor}"' in cards
-        assert f'id="{anchor}"' not in table
+        assert f'id="{anchor}"' in table
+        assert f'data-level="{anchor}"' in cards
+    assert "is-job-repeat" in cards
+    assert 'id="level-' not in cards
 
 
 # Must stay at the very bottom: CI runs this file as a script, and any test

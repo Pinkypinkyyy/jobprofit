@@ -104,13 +104,65 @@
   }
 
   var bar = document.getElementById("bookBar");
-  if (bar) {
-    window.addEventListener("scroll", function () {
+  if (bar && "IntersectionObserver" in window) {
+    var blockers = [];
+    ["#pricing", "footer.foot"].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el) blockers.push(el);
+    });
+    document.querySelectorAll('a[href="/book.html"], a[href^="/book.html?"], .fcta').forEach(function (el) {
+      if (!bar.contains(el)) blockers.push(el);
+    });
+    blockers.forEach(function (el) { el.setAttribute("data-bar-block", "0"); });
+    var watcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.setAttribute("data-bar-block", entry.isIntersecting ? "1" : "0");
+      });
+      syncBookBar();
+    }, { threshold: 0 });
+    blockers.forEach(function (el) { watcher.observe(el); });
+    function barZoneHitsContent() {
+      var zoneTop = window.innerHeight - 110;
+      var nodes = document.querySelectorAll("a.btn, button, .fprice, .tprice, .price, h1, h2, h3, .fnote");
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (bar.contains(el)) continue;
+        var r = el.getBoundingClientRect();
+        if (r.width < 1 || r.height < 1) continue;
+        if (r.bottom > zoneTop && r.top < window.innerHeight) return true;
+      }
+      return false;
+    }
+    function syncBookBar() {
+      if (window.innerWidth <= 940) {
+        bar.classList.remove("show");
+        return;
+      }
+      var blocked = false;
+      for (var i = 0; i < blockers.length; i++) {
+        if (blockers[i].getAttribute("data-bar-block") === "1") blocked = true;
+      }
+      if (!blocked) blocked = barZoneHitsContent();
       var y = window.scrollY || 0;
-      var nearFoot = document.documentElement.scrollHeight - window.innerHeight - y < 280;
-      bar.classList.toggle("show", y > 520 && !nearFoot && window.innerWidth > 940);
-    }, { passive: true });
+      bar.classList.toggle("show", !blocked && y > 520);
+    }
+    window.addEventListener("scroll", syncBookBar, { passive: true });
+    window.addEventListener("resize", syncBookBar);
+    syncBookBar();
   }
+
+  function revealMobilePlan() {
+    if (!window.matchMedia("(max-width: 640px)").matches) return;
+    var id = (location.hash || "").replace(/^#/, "");
+    if (id.indexOf("level-") !== 0) return;
+    var target = id === "level-job"
+      ? document.getElementById("job-profit")
+      : document.querySelector('[data-level="' + id + '"]');
+    if (target) target.scrollIntoView({ block: "start" });
+  }
+  window.addEventListener("hashchange", revealMobilePlan);
+  window.addEventListener("load", revealMobilePlan);
+  revealMobilePlan();
 
   document.querySelectorAll("[data-event]").forEach(function (el) {
     el.addEventListener("click", function () {
